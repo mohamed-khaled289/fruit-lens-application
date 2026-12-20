@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/constants/app_constants.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class FruitNotFoundDialog extends StatelessWidget {
   const FruitNotFoundDialog({
@@ -7,30 +8,23 @@ class FruitNotFoundDialog extends StatelessWidget {
     required this.title,
     required this.message,
     required this.onOk,
-    this.scale = 1.0,
     this.imageAsset,
   });
 
   final String title;
   final String message;
   final VoidCallback onOk;
-  final double scale;
   final String? imageAsset;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 330 * scale,
-      constraints: BoxConstraints(minHeight: 310 * scale),
-      padding: EdgeInsets.fromLTRB(
-        20 * scale,
-        22 * scale,
-        20 * scale,
-        20 * scale,
-      ),
+      width: 330.w,
+      constraints: BoxConstraints(minHeight: 310.h),
+      padding: EdgeInsets.fromLTRB(20.w, 22.h, 20.w, 20.h),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(28 * scale),
+        borderRadius: BorderRadius.circular(28.r),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.14),
@@ -43,24 +37,24 @@ class FruitNotFoundDialog extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (imageAsset != null)
-            Image.asset(imageAsset!, height: 120 * scale, fit: BoxFit.contain)
+            Image.asset(imageAsset!, height: 120.h, fit: BoxFit.contain)
           else
             SizedBox(
-              width: 330 * scale,
-              height: 150 * scale,
+              width: 330.w,
+              height: 150.h,
               child: Stack(
                 alignment: Alignment.center,
                 children: [
                   Image.asset(
                     AppAssets.unsupportedFruitWarning,
-                    width: 255 * scale,
-                    height: 150 * scale,
+                    width: 255.w,
+                    height: 150.h,
                     fit: BoxFit.contain,
                   ),
                 ],
               ),
             ),
-          SizedBox(height: 14 * scale),
+          SizedBox(height: 14.h),
           Text(
             title,
             textAlign: TextAlign.center,
@@ -71,7 +65,7 @@ class FruitNotFoundDialog extends StatelessWidget {
               color: Color(0xFF005411),
             ),
           ),
-          SizedBox(height: 8 * scale),
+          SizedBox(height: 8.h),
           Text(
             message,
             textAlign: TextAlign.center,
@@ -84,10 +78,10 @@ class FruitNotFoundDialog extends StatelessWidget {
               color: Color(0xFF555555),
             ),
           ),
-          SizedBox(height: 22 * scale),
+          SizedBox(height: 22.h),
           SizedBox(
-            width: 299 * scale,
-            height: 42 * scale,
+            width: 299.w,
+            height: 42.h,
             child: ElevatedButton(
               onPressed: onOk,
               style: ElevatedButton.styleFrom(
@@ -95,7 +89,7 @@ class FruitNotFoundDialog extends StatelessWidget {
                 foregroundColor: Colors.white,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16 * scale),
+                  borderRadius: BorderRadius.circular(16.r),
                 ),
               ),
               child: const Text(
