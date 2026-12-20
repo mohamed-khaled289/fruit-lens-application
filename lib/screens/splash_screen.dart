@@ -6,6 +6,7 @@ import 'package:flutter_application_1/constants/app_constants.dart';
 import 'package:flutter_application_1/core/app/app_routes.dart';
 import 'package:flutter_application_1/models/brand_screen_content.dart';
 import 'package:flutter_application_1/widgets/brand_header.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -52,23 +53,15 @@ class _SplashScreenState extends State<SplashScreen> {
             builder: (context, constraints) {
               final width = math.min(constraints.maxWidth, 520.0);
               final height = constraints.maxHeight;
-              final scale = math
-                  .min(width / 393, height / 852)
-                  .clamp(0.55, 1.4)
-                  .toDouble();
 
               return Center(
                 child: SizedBox(
                   width: width,
                   child: Column(
                     children: [
-                      SizedBox(height: 100 * scale),
-                      BrandHeader(
-                        content: _content,
-                        width: width,
-                        scale: scale,
-                      ),
-                      SizedBox(height: 120 * scale),
+                      SizedBox(height: 100.h),
+                      BrandHeader(content: _content, width: width),
+                      SizedBox(height: 120.h),
                       ShaderMask(
                         blendMode: BlendMode.srcIn,
                         shaderCallback: (bounds) => const LinearGradient(
@@ -84,7 +77,7 @@ class _SplashScreenState extends State<SplashScreen> {
                           'Loading...',
                           style: TextStyle(
                             fontFamily: AppFonts.display,
-                            fontSize: 20 * scale,
+                            fontSize: 20.sp,
                             fontWeight: FontWeight.w700,
                             color: Colors.white,
                           ),

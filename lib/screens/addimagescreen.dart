@@ -8,6 +8,7 @@ import 'package:flutter_application_1/sevices/api.dart';
 import 'package:flutter_application_1/widgets/FruitNotFoundDialog.dart';
 import 'package:flutter_application_1/widgets/imagepicker.dart';
 import 'package:flutter_application_1/widgets/screen_header.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -86,10 +87,9 @@ class _AddImageScreenState extends State<AddImageScreen> {
           child: LayoutBuilder(
             builder: (context, constraints) {
               final width = math.min(constraints.maxWidth, 520.0);
-              final scale = (width / 393).clamp(0.75, 1.35).toDouble();
 
               // ثابت دايماً، فالهيدر مايتحركش لما الصورة تتختار
-              final contentTop = 100 * scale;
+              final contentTop = 100.h;
 
               return Center(
                 child: SizedBox(
@@ -98,10 +98,10 @@ class _AddImageScreenState extends State<AddImageScreen> {
                     children: [
                       Positioned(
                         top: 0,
-                        left: 8 * scale,
+                        left: 8.w,
                         child: SizedBox(
-                          width: 100 * scale,
-                          height: 100 * scale,
+                          width: 100.w,
+                          height: 100.h,
                           child: SvgPicture.asset(
                             AppAssets.fruitLensLogo,
                             fit: BoxFit.contain,
@@ -116,16 +116,15 @@ class _AddImageScreenState extends State<AddImageScreen> {
                               subtitle:
                                   'Add an image to identify the fruit\ninstantly',
                               maxWidth: width,
-                              scale: scale,
                               subtitleWidth: 360,
                             ),
                             // المسافة بين الـ subtitle والصندوق (غيّر الرقم زي ما تحب)
-                            SizedBox(height: (hasImage ? 14 : 28) * scale),
+                            SizedBox(height: (hasImage ? 14 : 28).h),
                             FruitImagePickerBox(
                               initialImage: _selectedFruitImage,
-                              width: math.min(320 * scale, width - 36 * scale),
-                              height: 195 * scale,
-                              borderRadius: 16 * scale,
+                              width: math.min(320.w, width - 36.w),
+                              height: 195.h,
+                              borderRadius: 16.r,
                               onImageSelected: (file) {
                                 setState(() {
                                   _selectedFruitImage = file;
@@ -134,13 +133,13 @@ class _AddImageScreenState extends State<AddImageScreen> {
                               },
                             ),
                             if (hasImage) ...[
-                              SizedBox(height: 10 * scale),
+                              SizedBox(height: 10.h),
                               SizedBox(
                                 width: math.min(
-                                  248 * scale,
-                                  width - 48 * scale,
+                                  248.w,
+                                  width - 48.w,
                                 ),
-                                height: 48 * scale,
+                                height: 48.h,
                                 child: ElevatedButton(
                                   onPressed: _isLoading
                                       ? null
@@ -151,7 +150,7 @@ class _AddImageScreenState extends State<AddImageScreen> {
                                     elevation: 0,
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(
-                                        12 * scale,
+                                        12.r,
                                       ),
                                     ),
                                   ),
@@ -164,14 +163,14 @@ class _AddImageScreenState extends State<AddImageScreen> {
                                             : 'Identify Fruit',
                                         style: TextStyle(
                                           fontFamily: AppFonts.primary,
-                                          fontSize: 16 * scale,
+                                          fontSize: 16.sp,
                                           fontWeight: FontWeight.w600,
                                         ),
                                       ),
-                                      SizedBox(width: 10 * scale),
+                                      SizedBox(width: 10.w),
                                       Icon(
                                         Icons.arrow_forward,
-                                        size: 18 * scale,
+                                        size: 18.r,
                                       ),
                                     ],
                                   ),
@@ -182,8 +181,8 @@ class _AddImageScreenState extends State<AddImageScreen> {
                             Expanded(
                               child: Padding(
                                 padding: EdgeInsets.only(
-                                  top: (hasImage ? 8 : 0) * scale,
-                                  bottom: 8 * scale,
+                                  top: (hasImage ? 8 : 0).h,
+                                  bottom: 8.h,
                                 ),
                                 child: SizedBox.expand(
                                   child: Image.asset(
@@ -203,7 +202,6 @@ class _AddImageScreenState extends State<AddImageScreen> {
                             color: Colors.black.withValues(alpha: 0.35),
                             child: Center(
                               child: FruitNotFoundDialog(
-                                scale: scale,
                                 title: _notFoundTitle,
                                 message: _notFoundMessage,
                                 onOk: () =>

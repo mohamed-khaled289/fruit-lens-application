@@ -1,10 +1,10 @@
-import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/models/fruitmodels.dart';
 import 'package:flutter_application_1/widgets/ResultAppBar.dart';
 import 'package:flutter_application_1/widgets/showchoosenfrutdata.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ResultScreen extends StatelessWidget {
   const ResultScreen({
@@ -21,73 +21,67 @@ class ResultScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.sizeOf(context);
-    final s = math
-        .min(size.width / 396, size.height / 852)
-        .clamp(0.75, 1.4)
-        .toDouble();
-
     return MediaQuery(
       data: MediaQuery.of(context).copyWith(textScaler: TextScaler.noScaling),
       child: Scaffold(
         backgroundColor: Colors.white,
-        appBar: ResultAppBar(s: s),
+        appBar: const ResultAppBar(),
         body: SafeArea(
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 520),
               child: SingleChildScrollView(
-                padding: EdgeInsets.fromLTRB(24 * s, 4 * s, 24 * s, 24 * s),
+                padding: EdgeInsets.fromLTRB(24.w, 4.h, 24.w, 24.h),
                 child: Column(
                   children: [
                     // صورة الفاكهة
                     SizedBox(
                       width: double.infinity,
-                      height: 170 * s,
+                      height: 170.h,
                       child: Image.memory(
                         imageBytes,
                         fit: BoxFit.contain,
                         errorBuilder: (_, _, _) => Icon(
                           Icons.image_not_supported,
-                          size: 60 * s,
+                          size: 60.r,
                           color: Colors.grey,
                         ),
                       ),
                     ),
-                    SizedBox(height: 6 * s),
+                    SizedBox(height: 6.h),
 
                     // الاسم
                     Text(
                       result.name,
                       style: TextStyle(
                         fontFamily: 'Poppins',
-                        fontSize: 28 * s,
+                        fontSize: 28.sp,
                         fontWeight: FontWeight.w700,
                         color: _dark,
                       ),
                     ),
-                    SizedBox(height: 10 * s),
+                    SizedBox(height: 10.h),
 
                     // Confidence
                     Container(
                       padding: EdgeInsets.symmetric(
-                        horizontal: 16 * s,
-                        vertical: 7 * s,
+                        horizontal: 16.w,
+                        vertical: 7.h,
                       ),
                       decoration: BoxDecoration(
                         color: const Color(0xFFE9F5E1),
-                        borderRadius: BorderRadius.circular(30 * s),
+                        borderRadius: BorderRadius.circular(30.r),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.check_box, size: 18 * s, color: _bright),
-                          SizedBox(width: 4 * s),
+                          Icon(Icons.check_box, size: 18.r, color: _bright),
+                          SizedBox(width: 4.w),
                           Text(
                             'Confidence: ${result.confidence.toStringAsFixed(1)}%',
                             style: TextStyle(
                               fontFamily: 'Poppins',
-                              fontSize: 14 * s,
+                              fontSize: 14.sp,
                               fontWeight: FontWeight.w600,
                               color: _dark,
                             ),
@@ -95,24 +89,24 @@ class ResultScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-                    SizedBox(height: 22 * s),
+                    SizedBox(height: 22.h),
 
                     // كارد المعلومات
-                    FruitInfoCard(result: result, s: s),
-                    SizedBox(height: 24 * s),
+                    FruitInfoCard(result: result),
+                    SizedBox(height: 24.h),
 
                     // زرار الرجوع
                     SizedBox(
                       width: double.infinity,
-                      height: 52 * s,
+                      height: 52.h,
                       child: ElevatedButton.icon(
                         onPressed: () => Navigator.pop(context),
-                        icon: Icon(Icons.refresh, size: 22 * s),
+                        icon: Icon(Icons.refresh, size: 22.r),
                         label: Text(
                           'Classify Another Image',
                           style: TextStyle(
                             fontFamily: 'Poppins',
-                            fontSize: 16 * s,
+                            fontSize: 16.sp,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -121,7 +115,7 @@ class ResultScreen extends StatelessWidget {
                           foregroundColor: Colors.white,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14 * s),
+                            borderRadius: BorderRadius.circular(14.r),
                           ),
                         ),
                       ),
