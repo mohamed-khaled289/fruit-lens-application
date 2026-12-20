@@ -2,11 +2,10 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_application_1/core/app/app_assets.dart';
-import 'package:flutter_application_1/core/app/app_colors.dart';
-import 'package:flutter_application_1/core/app/app_fonts.dart';
+import 'package:flutter_application_1/constants/app_constants.dart';
 import 'package:flutter_application_1/models/source_card_model.dart';
 import 'package:flutter_application_1/widgets/image_source_sheet.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -130,9 +129,6 @@ class _FruitImagePickerBoxState extends State<FruitImagePickerBox> {
   }
 
   void _showSourceSheet() {
-    final screenWidth = MediaQuery.sizeOf(context).width;
-    final sheetScale = (screenWidth / 393.0).clamp(0.82, 1.18);
-
     final options = <SourceCardModel>[];
 
     if (widget.galleryCardModel != null) {
@@ -142,8 +138,8 @@ class _FruitImagePickerBoxState extends State<FruitImagePickerBox> {
         SourceCardModel(
           leading: SvgPicture.asset(
             AppAssets.galleryIcon,
-            // width: 24 * sheetScale,
-            // height: 24 * sheetScale,
+            width: 24.w,
+            height: 24.h,
             fit: BoxFit.contain,
           ),
           title: 'Choose from Gallery',
@@ -163,8 +159,8 @@ class _FruitImagePickerBoxState extends State<FruitImagePickerBox> {
         SourceCardModel(
           leading: SvgPicture.asset(
             AppAssets.cameraIcon,
-            width: 24 * sheetScale,
-            height: 24 * sheetScale,
+            width: 24.w,
+            height: 24.h,
             fit: BoxFit.contain,
           ),
           title: 'Take a Photo',
@@ -214,7 +210,6 @@ class _FruitImagePickerBoxState extends State<FruitImagePickerBox> {
         }
 
         final boxWidth = math.min(widget.width, maxWidth);
-        final scale = (boxWidth / 310.0).clamp(0.75, 1.25);
 
         VoidCallback? onBoxTap;
         if (!_isLoading) {
@@ -236,25 +231,25 @@ class _FruitImagePickerBoxState extends State<FruitImagePickerBox> {
               borderRadius: BorderRadius.circular(widget.borderRadius),
               border: Border.all(
                 color: widget.borderColor,
-                width: (1.0 * scale).clamp(1.0, 1.5),
+                width: 1.0.r.clamp(1.0, 1.5),
               ),
             ),
             clipBehavior: Clip.antiAlias,
-            child: _buildContent(scale),
+            child: _buildContent(),
           ),
         );
       },
     );
   }
 
-  Widget _buildContent(double scale) {
+  Widget _buildContent() {
     if (_isLoading || (_selectedImage != null && _imageBytes == null)) {
       return Center(
         child: SizedBox(
-          width: (28 * scale).clamp(20.0, 36.0),
-          height: (28 * scale).clamp(20.0, 36.0),
+          width: 28.w.clamp(20.0, 36.0),
+          height: 28.h.clamp(20.0, 36.0),
           child: CircularProgressIndicator(
-            strokeWidth: (2.6 * scale).clamp(2.0, 4.0),
+            strokeWidth: 2.6.r.clamp(2.0, 4.0),
             color: widget.accentColor,
           ),
         ),
@@ -262,43 +257,37 @@ class _FruitImagePickerBoxState extends State<FruitImagePickerBox> {
     }
 
     if (_selectedImage == null) {
-      return _buildEmptyState(scale);
+      return _buildEmptyState();
     }
 
-    return _buildImagePreview(scale);
+    return _buildImagePreview();
   }
 
-  Widget _buildEmptyState(double scale) {
+  Widget _buildEmptyState() {
     return Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: 16 * scale,
-        vertical: 12 * scale,
-      ),
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           SvgPicture.asset(
-            AppAssets.galleryIcon,
-            width: (46 * scale).clamp(32.0, 54.0),
-            height: (46 * scale).clamp(32.0, 54.0),
+            AppIcons.imagePlaceholder,
+            width: 46.w.clamp(32.0, 54.0),
+            height: 46.h.clamp(32.0, 54.0),
             fit: BoxFit.contain,
           ),
-          SizedBox(height: 20 * scale),
+          SizedBox(height: 20.h),
           Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: 50 * scale,
-              vertical: 12 * scale,
-            ),
+            padding: EdgeInsets.symmetric(horizontal: 50.w, vertical: 12.h),
             decoration: BoxDecoration(
               color: AppColors.buttonGreen,
-              borderRadius: BorderRadius.circular(12 * scale),
+              borderRadius: BorderRadius.circular(12.r),
             ),
             child: Text(
               widget.buttonText,
               style: TextStyle(
                 color: Colors.white,
                 fontFamily: AppFonts.primary,
-                fontSize: (16.5 * scale).clamp(13.0, 18.0),
+                fontSize: 16.5.sp.clamp(13.0, 18.0),
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -308,20 +297,20 @@ class _FruitImagePickerBoxState extends State<FruitImagePickerBox> {
     );
   }
 
-  Widget _buildImagePreview(double scale) {
+  Widget _buildImagePreview() {
     return Stack(
       fit: StackFit.expand,
       children: [
         Image.memory(_imageBytes!, fit: BoxFit.contain),
         Positioned(
-          top: 8 * scale,
-          right: 8 * scale,
+          top: 8.h,
+          right: 8.w,
           child: CircleAvatar(
-            radius: (18 * scale).clamp(14.0, 24.0),
+            radius: 18.r.clamp(14.0, 24.0),
             backgroundColor: Colors.black54,
             child: IconButton(
               padding: EdgeInsets.zero,
-              iconSize: (18 * scale).clamp(14.0, 24.0),
+              iconSize: 18.r.clamp(14.0, 24.0),
               icon: const Icon(Icons.edit, color: Colors.white),
               onPressed: _showSourceSheet,
             ),

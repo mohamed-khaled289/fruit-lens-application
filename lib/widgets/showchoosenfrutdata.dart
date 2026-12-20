@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/models/fruitmodels.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 // وصف الصف الثابت: أيقونة + عنوان + إزاي أجيب القيمة من الـ Model
 class _RowSpec {
@@ -11,10 +12,9 @@ class _RowSpec {
 }
 
 class FruitInfoCard extends StatelessWidget {
-  const FruitInfoCard({super.key, required this.result, required this.s});
+  const FruitInfoCard({super.key, required this.result});
 
   final FruitResult result;
-  final double s; // معامل الـ responsive
 
   static const _dark = Color(0xFF005411);
   static const _bg = Color(0xFFF4F6EC);
@@ -32,10 +32,10 @@ class FruitInfoCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: 18 * s, vertical: 8 * s),
+      padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 8.h),
       decoration: BoxDecoration(
         color: _bg,
-        borderRadius: BorderRadius.circular(22 * s),
+        borderRadius: BorderRadius.circular(22.r),
       ),
       child: ListView.builder(
         shrinkWrap: true,
@@ -45,18 +45,18 @@ class FruitInfoCard extends StatelessWidget {
         itemBuilder: (context, index) {
           final row = _rows[index];
           return Padding(
-            padding: EdgeInsets.symmetric(vertical: 9 * s),
+            padding: EdgeInsets.symmetric(vertical: 9.h),
             child: Row(
               children: [
-                Icon(row.icon, size: 24 * s, color: _dark),
-                SizedBox(width: 14 * s),
+                Icon(row.icon, size: 24.r, color: _dark),
+                SizedBox(width: 14.w),
                 Expanded(
                   flex: 5,
                   child: Text(
                     row.label,
                     style: TextStyle(
                       fontFamily: 'Poppins',
-                      fontSize: 14 * s,
+                      fontSize: 14.sp,
                       fontWeight: FontWeight.w500,
                       color: const Color(0xFF1B1B1B),
                     ),
@@ -68,7 +68,7 @@ class FruitInfoCard extends StatelessWidget {
                     row.read(result),
                     style: TextStyle(
                       fontFamily: 'Poppins',
-                      fontSize: 14 * s,
+                      fontSize: 14.sp,
                       fontWeight: FontWeight.w500,
                       color: const Color(0xFF3A3A3A),
                     ),

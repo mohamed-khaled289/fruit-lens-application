@@ -6,6 +6,7 @@ import 'package:flutter_application_1/core/app/app_colors.dart';
 import 'package:flutter_application_1/core/app/app_fonts.dart';
 import 'package:flutter_application_1/core/app/app_routes.dart';
 import 'package:flutter_application_1/widgets/screen_header.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class GetStartedScreen extends StatelessWidget {
@@ -22,30 +23,25 @@ class GetStartedScreen extends StatelessWidget {
           child: LayoutBuilder(
             builder: (context, constraints) {
               final width = math.min(constraints.maxWidth, 520.0);
-              final scale = math
-                  .min(width / 393, constraints.maxHeight / 852)
-                  .clamp(0.55, 1.4)
-                  .toDouble();
 
               return Center(
                 child: SizedBox(
                   width: width,
                   child: Column(
                     children: [
-                      SizedBox(height: 58 * scale),
+                      SizedBox(height: 58.h),
                       SvgPicture.asset(
                         AppAssets.fruitLensLogo,
-                        height: 176 * scale,
-                        width: math.min(width, 176 * scale),
+                        height: 176.h,
+                        width: math.min(width, 176.w),
                       ),
                       ScreenHeader(
                         subtitle:
                             'Identify any fruit instantly and discover its details',
                         maxWidth: width,
-                        scale: scale,
                         subtitleWidth: 250,
                       ),
-                      SizedBox(height: 28 * scale),
+                      SizedBox(height: 28.h),
                       Expanded(
                         child: Center(
                           child: Padding(
@@ -59,12 +55,12 @@ class GetStartedScreen extends StatelessWidget {
                       ),
                       Padding(
                         padding: EdgeInsets.only(
-                          top: 24 * scale,
-                          bottom: 42 * scale,
+                          top: 24.h,
+                          bottom: 42.h,
                         ),
                         child: SizedBox(
-                          width: math.min(263 * scale, width - 48 * scale),
-                          height: 56 * scale,
+                          width: math.min(263.w, width - 48.w),
+                          height: 56.h,
                           child: ElevatedButton(
                             onPressed: () {
                               Navigator.pushNamed(context, AppRoutes.addImage);
@@ -74,7 +70,7 @@ class GetStartedScreen extends StatelessWidget {
                               foregroundColor: Colors.white,
 
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12 * scale),
+                                borderRadius: BorderRadius.circular(12.r),
                               ),
                             ),
                             child: FittedBox(
@@ -86,12 +82,12 @@ class GetStartedScreen extends StatelessWidget {
                                     'Get started',
                                     style: TextStyle(
                                       fontFamily: AppFonts.primary,
-                                      fontSize: 20 * scale,
+                                      fontSize: 20.sp,
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),
-                                  SizedBox(width: 18 * scale),
-                                  Icon(Icons.arrow_forward, size: 22 * scale),
+                                  SizedBox(width: 18.w),
+                                  Icon(Icons.arrow_forward, size: 22.r),
                                 ],
                               ),
                             ),

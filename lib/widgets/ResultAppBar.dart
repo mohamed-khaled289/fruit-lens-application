@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ResultAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const ResultAppBar({super.key, required this.s});
-
-  final double s; // معامل التكبير والتصغير حسب الشاشة
+  const ResultAppBar({super.key});
 
   static const dark = Color(0xFF005411);
   static const bright = Color(0xFF22A93C);
@@ -20,13 +19,13 @@ class ResultAppBar extends StatelessWidget implements PreferredSizeWidget {
       centerTitle: true,
       leading: IconButton(
         onPressed: () => Navigator.pop(context),
-        icon: Icon(Icons.chevron_left, size: 30 * s, color: dark),
+        icon: Icon(Icons.chevron_left, size: 30.r, color: dark),
       ),
       title: Text.rich(
         TextSpan(
           style: TextStyle(
             fontFamily: 'Poppins',
-            fontSize: 20 * s,
+            fontSize: 20.sp,
             fontWeight: FontWeight.w800,
             color: dark,
           ),

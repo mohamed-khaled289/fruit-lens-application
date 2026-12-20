@@ -4,13 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_1/core/app/app_colors.dart';
 import 'package:flutter_application_1/core/app/app_fonts.dart';
 import 'package:flutter_application_1/models/brand_screen_content.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class BrandHeader extends StatelessWidget {
   const BrandHeader({
     required this.content,
     required this.width,
-    required this.scale,
     this.titleFontSize = 52,
     this.subtitleFontSize = 16,
     this.titleLineHeight = 1,
@@ -20,7 +20,6 @@ class BrandHeader extends StatelessWidget {
 
   final BrandScreenmodel content;
   final double width;
-  final double scale;
   final double titleFontSize;
   final double subtitleFontSize;
   final double titleLineHeight;
@@ -30,7 +29,7 @@ class BrandHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final titleStyle = TextStyle(
       fontFamily: AppFonts.primary,
-      fontSize: titleFontSize * scale,
+      fontSize: titleFontSize.sp,
       fontWeight: FontWeight.w800,
       height: titleLineHeight,
       color: AppColors.darkGreen,
@@ -75,7 +74,7 @@ class BrandHeader extends StatelessWidget {
               ),
               textAlign: TextAlign.center,
             ),
-          SizedBox(height: 8 * scale),
+          SizedBox(height: 8.h),
           SizedBox(
             width: targetSubtitleWidth,
             child: Text(
@@ -83,7 +82,7 @@ class BrandHeader extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontFamily: AppFonts.primary,
-                fontSize: subtitleFontSize * scale,
+                fontSize: subtitleFontSize.sp,
                 height: 1.35,
                 color: Colors.black,
               ),

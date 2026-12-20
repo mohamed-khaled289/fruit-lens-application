@@ -8,7 +8,7 @@
 ///
 /// الاستخدام بحزمة flutter_svg:
 ///
-/// SvgPicture.asset(AppIcons.arrowRight, width: 20 * scale)
+/// SvgPicture.asset(AppIcons.arrowRight, width: 20.w)
 ///
 /// المسارات نفسها موجودة في app_assets.dart، والملف ده
 /// بيجمع أسماء الأيقونات بس عشان الشاشات تقرأ أسهل.

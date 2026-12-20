@@ -1,142 +1,143 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'app_colors.dart';
 import 'app_fonts.dart';
 
 /// أنماط النصوص من التصميم.
 ///
-/// كل نمط بياخد عامل القياس scale، وهو نسبة مقاس الجهاز
-/// لمقاس شاشة التصميم 393 × 852، عشان النص يكبر ويصغر مع الشاشة.
-/// احسبه من AppSpacing.scaleFor(MediaQuery.sizeOf(context)).
+/// أحجام الخطوط على مقاس شاشة التصميم 393 × 852،
+/// وبتتظبط على مقاس الجهاز بحزمة flutter_screenutil
+/// عن طريق .sp بعد كل حجم.
 abstract final class AppTextStyles {
-  static TextStyle splashTitle(double scale) {
+  static TextStyle splashTitle() {
     return TextStyle(
       fontFamily: AppFonts.primary,
-      fontSize: 50 * scale,
+      fontSize: 50.sp,
       fontWeight: FontWeight.w700,
       height: 1,
-      letterSpacing: 50 * 0.03 * scale,
+      letterSpacing: (50 * 0.03).sp,
       color: AppColors.darkGreen,
     );
   }
 
-  static TextStyle splashSubtitle(double scale) {
+  static TextStyle splashSubtitle() {
     return TextStyle(
       fontFamily: AppFonts.primary,
-      fontSize: 15 * scale,
+      fontSize: 15.sp,
       fontWeight: FontWeight.w400,
       height: 16 / 15,
-      letterSpacing: 15 * 0.03 * scale,
+      letterSpacing: (15 * 0.03).sp,
       color: AppColors.subtitleDark,
     );
   }
 
-  static TextStyle headline(double scale) {
+  static TextStyle headline() {
     return TextStyle(
       fontFamily: AppFonts.primary,
-      fontSize: 40 * scale,
+      fontSize: 40.sp,
       fontWeight: FontWeight.w700,
       height: 1,
-      letterSpacing: 40 * 0.03 * scale,
+      letterSpacing: (40 * 0.03).sp,
       color: AppColors.darkGreen,
     );
   }
 
-  static TextStyle subtitle(double scale) {
+  static TextStyle subtitle() {
     return TextStyle(
       fontFamily: AppFonts.primary,
-      fontSize: 18 * scale,
+      fontSize: 18.sp,
       fontWeight: FontWeight.w400,
       height: 20 / 18,
-      letterSpacing: 18 * 0.03 * scale,
+      letterSpacing: (18 * 0.03).sp,
       color: AppColors.subtitleDark,
     );
   }
 
-  static TextStyle button(double scale) {
+  static TextStyle button() {
     return TextStyle(
       fontFamily: AppFonts.secondary,
-      fontSize: 18 * scale,
+      fontSize: 18.sp,
       fontWeight: FontWeight.w700,
       height: 30 / 18,
       color: AppColors.onPrimary,
     );
   }
 
-  static TextStyle sourceTitle(double scale) {
+  static TextStyle sourceTitle() {
     return TextStyle(
       fontFamily: AppFonts.secondary,
-      fontSize: 18 * scale,
+      fontSize: 18.sp,
       fontWeight: FontWeight.w700,
       height: 20 / 18,
       color: AppColors.buttonGreen,
     );
   }
 
-  static TextStyle sourceSubtitle(double scale) {
+  static TextStyle sourceSubtitle() {
     return TextStyle(
       fontFamily: AppFonts.secondary,
-      fontSize: 12 * scale,
+      fontSize: 12.sp,
       fontWeight: FontWeight.w700,
       height: 20 / 12,
       color: AppColors.sourceSubtitle,
     );
   }
 
-  static TextStyle fruitName(double scale) {
+  static TextStyle fruitName() {
     return TextStyle(
       fontFamily: AppFonts.primary,
-      fontSize: 28 * scale,
+      fontSize: 28.sp,
       fontWeight: FontWeight.w700,
-      letterSpacing: 28 * 0.03 * scale,
+      letterSpacing: (28 * 0.03).sp,
       color: AppColors.buttonGreen,
     );
   }
 
-  static TextStyle confidence(double scale) {
+  static TextStyle confidence() {
     return TextStyle(
       fontFamily: AppFonts.primary,
-      fontSize: 15 * scale,
+      fontSize: 15.sp,
       fontWeight: FontWeight.w700,
       height: 14 / 15,
-      letterSpacing: 15 * 0.03 * scale,
+      letterSpacing: (15 * 0.03).sp,
       color: AppColors.buttonGreen,
     );
   }
 
-  static TextStyle resultLabel(double scale) {
+  static TextStyle resultLabel() {
     return TextStyle(
       fontFamily: AppFonts.secondary,
-      fontSize: 16 * scale,
+      fontSize: 16.sp,
       fontWeight: FontWeight.w700,
       color: AppColors.cardSubtitle,
     );
   }
 
-  static TextStyle topBarTitle(double scale) {
+  static TextStyle topBarTitle() {
     return TextStyle(
       fontFamily: AppFonts.secondary,
-      fontSize: 20 * scale,
+      fontSize: 20.sp,
       fontWeight: FontWeight.w700,
       height: 24 / 20,
       color: AppColors.darkGreen,
     );
   }
 
-  static TextStyle dialogTitle(double scale) {
+  static TextStyle dialogTitle() {
     return TextStyle(
       fontFamily: AppFonts.secondary,
-      fontSize: 24 * scale,
+      fontSize: 24.sp,
       fontWeight: FontWeight.w700,
       height: 20 / 24,
       color: AppColors.buttonGreen,
     );
   }
 
-  static TextStyle dialogBody(double scale) {
+  static TextStyle dialogBody() {
     return TextStyle(
       fontFamily: AppFonts.primary,
-      fontSize: 12 * scale,
+      fontSize: 12.sp,
       fontWeight: FontWeight.w400,
       height: 20 / 12,
       color: AppColors.cardSubtitle,
