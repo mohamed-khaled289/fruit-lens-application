@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 
 /// المقاسات والمسافات والزوايا من التصميم.
 /// كل القيم على مقاس شاشة التصميم 393 × 852،
-/// واضربها في عامل القياس scale عند الاستخدام.
+/// وعند الاستخدام حط .w بعد العرض و.h بعد الارتفاع
+/// و.r بعد نصف قطر الزوايا، بحزمة flutter_screenutil.
 abstract final class AppSpacing {
   static const designWidth = 393.0;
   static const designHeight = 852.0;
@@ -44,9 +45,10 @@ abstract final class AppSpacing {
   static const welcomeBasketWidth = 360.0;
   static const welcomeBasketHeight = 327.0;
 
-  /// عامل القياس: بيقارن مقاس الجهاز بمقاس شاشة التصميم،
-  /// وبياخد النسبة الأصغر عشان المحتوى ما يفيضش،
-  /// وبحد أدنى وأقصى عشان ما يصغرش أو يكبرش زيادة.
+  /// عامل القياس القديم قبل حزمة flutter_screenutil.
+  /// اتساب عشان أي كود قديم بيستخدمه ما يتكسرش،
+  /// والجديد يستخدم .w و.h و.sp و.r على طول.
+  @Deprecated('Use flutter_screenutil .w/.h/.sp/.r instead')
   static double scaleFor(Size size) {
     return math
         .min(size.width / designWidth, size.height / designHeight)
