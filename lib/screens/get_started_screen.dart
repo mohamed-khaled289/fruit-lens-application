@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_1/constants/app_constants.dart';
 import 'package:flutter_application_1/screens/addimagescreen.dart';
 import 'package:flutter_application_1/widgets/screen_header.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class GetStartedScreen extends StatelessWidget {
   const GetStartedScreen({super.key});
@@ -30,9 +31,9 @@ class GetStartedScreen extends StatelessWidget {
                   child: Column(
                     children: [
                       SizedBox(height: 58 * scale),
-                      Image.asset(
+                      SvgPicture.asset(
+                        AppAssets.fruitLensLogo,
                         height: 176 * scale,
-                        AppAssets.fruitLensLogo3x,
                         width: math.min(width, 176 * scale),
                       ),
                       ScreenHeader(
@@ -48,7 +49,7 @@ class GetStartedScreen extends StatelessWidget {
                           child: Padding(
                             padding: EdgeInsets.only(top: 12),
                             child: Image.asset(
-                              AppAssets.welcomeFruitBasket3x,
+                              AppAssets.welcomeFruitBasket,
                               fit: BoxFit.contain,
                             ),
                           ),

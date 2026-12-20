@@ -8,6 +8,7 @@ import 'package:flutter_application_1/sevices/api.dart';
 import 'package:flutter_application_1/widgets/FruitNotFoundDialog.dart';
 import 'package:flutter_application_1/widgets/imagepicker.dart';
 import 'package:flutter_application_1/widgets/screen_header.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
 
 class AddImageScreen extends StatefulWidget {
@@ -99,8 +100,8 @@ class _AddImageScreenState extends State<AddImageScreen> {
                         child: SizedBox(
                           width: 100 * scale,
                           height: 100 * scale,
-                          child: Image.asset(
-                            AppAssets.fruitLensLogo3x,
+                          child: SvgPicture.asset(
+                            AppAssets.fruitLensLogo,
                             fit: BoxFit.contain,
                           ),
                         ),
@@ -184,7 +185,7 @@ class _AddImageScreenState extends State<AddImageScreen> {
                                 ),
                                 child: SizedBox.expand(
                                   child: Image.asset(
-                                    AppAssets.fruitSelectionIllustration3x,
+                                    AppAssets.addImageFruitArrangement,
                                     fit: BoxFit.contain,
                                     alignment: Alignment.bottomCenter,
                                   ),

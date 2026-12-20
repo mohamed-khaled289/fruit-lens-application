@@ -16,11 +16,11 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   static const _content = BrandScreenmodel(
-    logoAsset: AppAssets.fruitLensLogo3x,
+    logoAsset: AppAssets.fruitLensLogo,
     title: 'FruitLens',
     accentWord: 'Lens',
     subtitle: 'Smart Fruit Recognition',
-    imageAsset: AppAssets.splashFruitArrangement3x,
+    imageAsset: AppAssets.splashFruitArrangement,
   );
 
   Timer? _timer;
