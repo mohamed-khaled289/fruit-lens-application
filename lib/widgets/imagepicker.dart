@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_application_1/constants/app_constants.dart';
 import 'package:flutter_application_1/models/source_card_model.dart';
 import 'package:flutter_application_1/widgets/image_source_sheet.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
 
 /// A box that lets the user pick a fruit image from Gallery or Camera,
@@ -137,8 +138,8 @@ class _FruitImagePickerBoxState extends State<FruitImagePickerBox> {
     } else {
       options.add(
         SourceCardModel(
-          leading: Image.asset(
-            AppAssets.galleryPickerIcon3x,
+          leading: SvgPicture.asset(
+            AppAssets.galleryIcon,
             // width: 24 * sheetScale,
             // height: 24 * sheetScale,
             fit: BoxFit.contain,
@@ -158,8 +159,8 @@ class _FruitImagePickerBoxState extends State<FruitImagePickerBox> {
     } else {
       options.add(
         SourceCardModel(
-          leading: Image.asset(
-            AppAssets.cameraIcon3x,
+          leading: SvgPicture.asset(
+            AppAssets.cameraIcon,
             width: 24 * sheetScale,
             height: 24 * sheetScale,
             fit: BoxFit.contain,
@@ -274,8 +275,8 @@ class _FruitImagePickerBoxState extends State<FruitImagePickerBox> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Image.asset(
-            AppAssets.galleryPickerIcon3x,
+          SvgPicture.asset(
+            AppAssets.galleryIcon,
             width: (46 * scale).clamp(32.0, 54.0),
             height: (46 * scale).clamp(32.0, 54.0),
             fit: BoxFit.contain,
