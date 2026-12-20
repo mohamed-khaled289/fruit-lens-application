@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/constants/app_constants.dart';
+import 'package:flutter_application_1/core/app/app_assets.dart';
 
 class FruitNotFoundDialog extends StatelessWidget {
   const FruitNotFoundDialog({

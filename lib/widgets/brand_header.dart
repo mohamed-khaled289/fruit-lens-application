@@ -1,7 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/constants/app_constants.dart';
+import 'package:flutter_application_1/core/app/app_colors.dart';
+import 'package:flutter_application_1/core/app/app_fonts.dart';
 import 'package:flutter_application_1/models/brand_screen_content.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -50,7 +51,10 @@ class BrandHeader extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          SvgPicture.asset(content.logoAsset, width: math.min(width, 176 * scale)),
+          SvgPicture.asset(
+            content.logoAsset,
+            width: math.min(width, 176 * scale),
+          ),
           SizedBox(height: 12 * scale),
           if (accent == null || accentStart < 0)
             Text(content.title, style: titleStyle, textAlign: TextAlign.center)

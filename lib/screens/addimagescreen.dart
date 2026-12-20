@@ -1,7 +1,9 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/constants/app_constants.dart';
+import 'package:flutter_application_1/core/app/app_assets.dart';
+import 'package:flutter_application_1/core/app/app_colors.dart';
+import 'package:flutter_application_1/core/app/app_fonts.dart';
 import 'package:flutter_application_1/core/app/app_routes.dart';
 import 'package:flutter_application_1/models/fruitmodels.dart';
 import 'package:flutter_application_1/sevices/api.dart';
@@ -60,10 +62,7 @@ class _AddImageScreenState extends State<AddImageScreen> {
       await Navigator.pushNamed(
         context,
         AppRoutes.result,
-        arguments: ResultRouteArguments(
-          result: result,
-          imageBytes: imageBytes,
-        ),
+        arguments: ResultRouteArguments(result: result, imageBytes: imageBytes),
       );
     } catch (e) {
       if (!mounted) return;

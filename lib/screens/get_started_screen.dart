@@ -1,7 +1,9 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/constants/app_constants.dart';
+import 'package:flutter_application_1/core/app/app_assets.dart';
+import 'package:flutter_application_1/core/app/app_colors.dart';
+import 'package:flutter_application_1/core/app/app_fonts.dart';
 import 'package:flutter_application_1/core/app/app_routes.dart';
 import 'package:flutter_application_1/widgets/screen_header.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -65,10 +67,7 @@ class GetStartedScreen extends StatelessWidget {
                           height: 56 * scale,
                           child: ElevatedButton(
                             onPressed: () {
-                              Navigator.pushNamed(
-                                context,
-                                AppRoutes.addImage,
-                              );
+                              Navigator.pushNamed(context, AppRoutes.addImage);
                             },
                             style: ElevatedButton.styleFrom(
                               backgroundColor: AppColors.buttonGreen,
