@@ -19,15 +19,15 @@ abstract final class AppColors {
 abstract final class AppAssets {
   static const unsupportedFruitWarning =
       'assets/images/unsupported_fruit_warning.png';
-  static const fruitLensLogo3x = 'assets/images/fruitlens_logo_3x.png';
-  static const splashFruitArrangement3x =
-      'assets/images/splash_fruit_arrangement_3x.png';
-  static const welcomeFruitBasket3x =
-      'assets/images/welcome_fruit_basket_3x.png';
-  static const fruitSelectionIllustration3x =
-      'assets/images/fruit_selection_illustration_3x.png';
-  static const galleryPickerIcon3x = 'assets/images/gallery_picker_icon_3x.png';
-  static const cameraIcon3x = 'assets/images/camera_icon_3x.png';
+  static const fruitLensLogo = 'assets/icons/fruitlens_logo.svg';
+  static const splashFruitArrangement =
+      'assets/images/splash_fruit_arrangement.png';
+  static const welcomeFruitBasket =
+      'assets/images/welcome_fruit_basket.png';
+  static const addImageFruitArrangement =
+      'assets/images/add_image_fruit_arrangement.png';
+  static const galleryIcon = 'assets/icons/gallery_icon.svg';
+  static const cameraIcon = 'assets/icons/camera_icon.svg';
 }
 
 abstract final class AppFonts {
