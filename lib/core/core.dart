@@ -9,5 +9,6 @@ export 'app/app_colors.dart';
 export 'app/app_durations.dart';
 export 'app/app_fonts.dart';
 export 'app/app_icons.dart';
+export 'app/app_routes.dart';
 export 'app/app_spacing.dart';
 export 'app/app_text_styles.dart';
