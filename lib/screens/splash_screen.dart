@@ -3,8 +3,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/constants/app_constants.dart';
+import 'package:flutter_application_1/core/app/app_routes.dart';
 import 'package:flutter_application_1/models/brand_screen_content.dart';
-import 'package:flutter_application_1/screens/get_started_screen.dart';
 import 'package:flutter_application_1/widgets/brand_header.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -30,9 +30,7 @@ class _SplashScreenState extends State<SplashScreen> {
     super.initState();
     _timer = Timer(AppDurations.splashDelay, () {
       if (!mounted) return;
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute<void>(builder: (_) => const GetStartedScreen()),
-      );
+      Navigator.of(context).pushReplacementNamed(AppRoutes.getStarted);
     });
   }
 

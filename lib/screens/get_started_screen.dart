@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/constants/app_constants.dart';
-import 'package:flutter_application_1/screens/addimagescreen.dart';
+import 'package:flutter_application_1/core/app/app_routes.dart';
 import 'package:flutter_application_1/widgets/screen_header.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -65,11 +65,9 @@ class GetStartedScreen extends StatelessWidget {
                           height: 56 * scale,
                           child: ElevatedButton(
                             onPressed: () {
-                              Navigator.push(
+                              Navigator.pushNamed(
                                 context,
-                                MaterialPageRoute<void>(
-                                  builder: (_) => const AddImageScreen(),
-                                ),
+                                AppRoutes.addImage,
                               );
                             },
                             style: ElevatedButton.styleFrom(

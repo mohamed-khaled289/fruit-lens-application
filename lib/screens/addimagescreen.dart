@@ -2,8 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/constants/app_constants.dart';
+import 'package:flutter_application_1/core/app/app_routes.dart';
 import 'package:flutter_application_1/models/fruitmodels.dart';
-import 'package:flutter_application_1/screens/resultscreen.dart';
 import 'package:flutter_application_1/sevices/api.dart';
 import 'package:flutter_application_1/widgets/FruitNotFoundDialog.dart';
 import 'package:flutter_application_1/widgets/imagepicker.dart';
@@ -57,10 +57,12 @@ class _AddImageScreenState extends State<AddImageScreen> {
       final imageBytes = await image.readAsBytes();
       if (!mounted) return;
 
-      await Navigator.push(
+      await Navigator.pushNamed(
         context,
-        MaterialPageRoute(
-          builder: (_) => ResultScreen(result: result, imageBytes: imageBytes),
+        AppRoutes.result,
+        arguments: ResultRouteArguments(
+          result: result,
+          imageBytes: imageBytes,
         ),
       );
     } catch (e) {
