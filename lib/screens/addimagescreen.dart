@@ -96,7 +96,7 @@ class _AddImageScreenState extends State<AddImageScreen> {
                       child: SizedBox(
                         width: AppSpacing.cornerLogoWidth,
                         height: AppSpacing.cornerLogoHeight,
-                        child: SvgPicture.asset(
+                        child: Image.asset(
                           AppAssets.fruitLensLogo,
                           fit: BoxFit.contain,
                         ),

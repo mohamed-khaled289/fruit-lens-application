@@ -6,6 +6,7 @@ import 'package:flutter_application_1/core/core.dart';
 import 'package:flutter_application_1/models/brand_screen_content.dart';
 import 'package:flutter_application_1/widgets/brand_header.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -82,6 +83,20 @@ class _SplashScreenState extends State<SplashScreen> {
                       BrandHeader(content: _content, width: width),
                     ],
                   ),
+                  Positioned(
+                    top: AppSpacing.splashLeafTop,
+                    left: AppSpacing.splashLeafLeft,
+                    width: AppSpacing.splashLeafWidth,
+                    height: AppSpacing.splashLeafHeight,
+                    child: Transform.rotate(
+                      angle: AppSpacing.splashLeafRotation,
+                      child: SvgPicture.asset(
+                        AppIcons.splashTitleLeaf,
+                        fit: BoxFit.contain,
+                      ),
+                    ),
+                  ),
+
                   Positioned(
                     top: AppSpacing.splashLoadingTop,
                     left: AppSpacing.splashLoadingLeft,
