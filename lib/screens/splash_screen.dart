@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_1/core/core.dart';
 import 'package:flutter_application_1/models/brand_screen_content.dart';
 import 'package:flutter_application_1/widgets/brand_header.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class SplashScreen extends StatefulWidget {

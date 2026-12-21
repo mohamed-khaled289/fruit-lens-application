@@ -161,11 +161,12 @@ abstract final class AppSpacing {
   static double get splashLoadingTop => 488.h;
   static double get splashLoadingLeft => 150.w;
 
-  static double get splashLeafWidth => 34.34.w;
-  static double get splashLeafHeight => 30.61.h;
+  // ورقة الشجر جنب FruitLens (Vector 29)
   static double get splashLeafTop => 280.h;
   static double get splashLeafLeft => 320.w;
-  static double get splashLeafRotation => -2.8773;
+  static double get splashLeafWidth => 34.34.w;
+  static double get splashLeafHeight => 30.61.w;
+  static const splashLeafRotation = 0.0;
 
   // شاشة البدء.
   static double get getStartedTopGap => 58.h;
