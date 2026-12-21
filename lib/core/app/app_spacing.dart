@@ -215,4 +215,11 @@ abstract final class AppSpacing {
   static double get confidenceIconGap => 4.w;
   static double get resultCardTopGap => 22.h;
   static double get resultCardVerticalPadding => 8.h;
+
+  /// البادينج الموحّد حوالين كارد بيانات النتيجة من كل الجهات.
+  /// .r عشان يفضل متناسق في الاتجاهين على أي نسبة شاشة.
+  static double get resultCardPadding => 22.r;
+
+  /// حجم أيقونة زر تصنيف صورة أخرى، مربعة فتاخد .r.
+  static double get classifyAnotherIconSize => 24.r;
 }

@@ -24,8 +24,8 @@ abstract final class AppIcons {
   /// سهم الرجوع في الشريط العلوي لشاشة النتيجة.
   static const arrowBack = 'assets/icons/arrow_back_icon.svg';
 
-  /// أيقونة زر تصنيف صورة أخرى.
-  static const reclassify = 'assets/icons/reclassify_icon.svg';
+  /// أيقونة زر تصنيف صورة أخرى، ملفها الأصلي اللي ضافه المستخدم.
+  static const reclassify = 'assets/icons/fi-br-refresh.svg';
 
   /// أيقونة الصندوق المتقطع في شاشة إضافة صورة.
   static const imagePlaceholder = 'assets/icons/gallaryicon.png';
