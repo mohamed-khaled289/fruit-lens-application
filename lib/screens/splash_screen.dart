@@ -78,7 +78,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     const Spacer(),
                     // Trim extra white margin in the 1024x1024 image without cropping fruits.
                     ConstrainedBox(
-                      constraints: BoxConstraints(maxHeight: height * ),
+                      constraints: BoxConstraints(maxHeight: height * 0.30),
                       child: FittedBox(
                         fit: BoxFit.contain,
                         alignment: Alignment.bottomCenter,
