@@ -31,10 +31,7 @@ abstract final class AppIcons {
   static const imagePlaceholder = 'assets/icons/gallaryicon.png';
 
   /// أيقونة الكاميرا في بطاقة اختيار مصدر الصورة.
-  static const camera = 'assets/icons/camera_icon.svg';
-
-  /// أيقونة المعرض في بطاقة اختيار مصدر الصورة.
-  static const gallery = 'assets/icons/gallery_icon.svg';
+  static const camera = 'assets/icons/camera.svg';
 
   /// أيقونة صف السعرات في شاشة النتيجة.
   static const calories = 'assets/icons/calories_icon.svg';
