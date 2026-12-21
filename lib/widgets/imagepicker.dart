@@ -140,8 +140,8 @@ class _FruitImagePickerBoxState extends State<FruitImagePickerBox> {
     } else {
       options.add(
         SourceCardModel(
-          leading: SvgPicture.asset(
-            AppIcons.gallery,
+          leading: Image.asset(
+            AppIcons.imagePlaceholder,
             width: AppSpacing.sourceLeadingIconWidth,
             height: AppSpacing.sourceLeadingIconHeight,
             fit: BoxFit.contain,
