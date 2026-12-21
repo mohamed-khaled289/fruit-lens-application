@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_1/core/core.dart';
 
 
-class FruitNotFoundDialog extends StatelessWidget {
-  const FruitNotFoundDialog({
+class FruitNotFoundScreen extends StatelessWidget {
+  const FruitNotFoundScreen({
     super.key,
     required this.title,
     required this.message,

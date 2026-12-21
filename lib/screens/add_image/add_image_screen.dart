@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_1/core/core.dart';
 import 'package:flutter_application_1/models/fruitmodels.dart';
 import 'package:flutter_application_1/sevices/api.dart';
-import 'package:flutter_application_1/widgets/FruitNotFoundDialog.dart';
+import 'package:flutter_application_1/screens/add_image/fruit_not_found_screen.dart';
 import 'package:flutter_application_1/widgets/imagepicker.dart';
 import 'package:flutter_application_1/widgets/screen_header.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -98,6 +98,7 @@ class _AddImageScreenState extends State<AddImageScreen> {
                     height: AppSpacing.cornerLogoHeight,
                     child: Image.asset(
                       AppAssets.fruitLensLogo,
+                      filterQuality: FilterQuality.high,
                       fit: BoxFit.contain,
                     ),
                   ),
@@ -178,19 +179,17 @@ class _AddImageScreenState extends State<AddImageScreen> {
                       // الصورة اللي تحت: عرضها ثابت من التصميم،
                       // وقاعدة تحت بمسافة ثابتة من آخر الشاشة
                       Expanded(
-                        child: Padding(
-                          padding: EdgeInsets.only(
-                            top: hasImage
-                                ? AppSpacing.illustrationTopGapWithImage
-                                : 0,
-                            bottom: AppSpacing.pagePaddingHeight,
-                          ),
-                          child: Align(
-                            alignment: Alignment.bottomCenter,
+                        child: OverflowBox(
+                          alignment: Alignment.bottomCenter,
+                          minHeight: 0,
+                          maxHeight: width * 1288 / 1560,
+                          child: Transform.translate(
+                            offset: Offset(0, 20.h),
                             child: Image.asset(
                               AppAssets.addImageFruitArrangement,
-                              width: AppSpacing.addImageIllustrationWidth,
-                              fit: BoxFit.fitWidth,
+                              width: width,
+                              height: width * 1288 / 1560,
+                              fit: BoxFit.cover,
                             ),
                           ),
                         ),
@@ -203,7 +202,7 @@ class _AddImageScreenState extends State<AddImageScreen> {
                     child: ColoredBox(
                       color: AppColors.dialogScrim,
                       child: Center(
-                        child: FruitNotFoundDialog(
+                        child: FruitNotFoundScreen(
                           title: _notFoundTitle,
                           message: _notFoundMessage,
                           onOk: () =>

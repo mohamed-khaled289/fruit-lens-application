@@ -33,6 +33,7 @@ class BrandHeader extends StatelessWidget {
         children: [
           Image.asset(
             content.logoAsset,
+            filterQuality: FilterQuality.high,
             width: math.min(width, AppSpacing.logoImageBoxWidth),
           ),
           SizedBox(height: AppSpacing.brandLogoTitleGap),

@@ -13,7 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_application_1/constants/app_constants.dart';
 import 'package:flutter_application_1/main.dart';
 import 'package:flutter_application_1/models/fruitmodels.dart';
-import 'package:flutter_application_1/screens/addimagescreen.dart';
+import 'package:flutter_application_1/screens/add_image/add_image_screen.dart';
 import 'package:flutter_application_1/screens/get_started_screen.dart';
 import 'package:flutter_application_1/screens/resultscreen.dart';
 

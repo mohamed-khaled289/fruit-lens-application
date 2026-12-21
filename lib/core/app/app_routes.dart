@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/models/fruitmodels.dart';
-import 'package:flutter_application_1/screens/addimagescreen.dart';
+import 'package:flutter_application_1/screens/add_image/add_image_screen.dart';
 import 'package:flutter_application_1/screens/get_started_screen.dart';
 import 'package:flutter_application_1/screens/resultscreen.dart';
 import 'package:flutter_application_1/screens/splash_screen.dart';

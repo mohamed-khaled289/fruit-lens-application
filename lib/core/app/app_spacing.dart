@@ -17,8 +17,9 @@ abstract final class AppSpacing {
   static const maxContentWidth = 520.0;
 
   // حشوة الصفحة من الناحيتين ومن تحت.
-  static double get pagePaddingWidth => 24.w;
-  static double get pagePaddingHeight => 24.h;
+  static double get pagePaddingWidth => 2.w;
+  static double get pagePaddingHeight => 4.h;
+  static double get illustrationBottomGapWithImage => 6.h;
 
   /// الحشوة الأفقية جوه الكروت.
   static double get cardPadding => 16.w;
@@ -92,7 +93,7 @@ abstract final class AppSpacing {
   // صورة الفاكهة تحت صندوق إضافة صورة: عرضها عرض الشاشة
   // ناقص حشوة الصفحة من الناحيتين (393 - 24 - 24)،
   // وبتقعد تحت بمسافة pagePaddingHeight من آخر الشاشة.
-  static double get addImageIllustrationWidth => 345.w;
+  static double get addImageIllustrationWidth => 393.w;
 
   static double get resultImageHeight => 170.h;
 
