@@ -29,7 +29,7 @@ class FruitInfoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(22.0),
+      padding: EdgeInsets.all(AppSpacing.resultCardPadding),
       child: Container(
         width: double.infinity,
         padding: EdgeInsets.symmetric(
