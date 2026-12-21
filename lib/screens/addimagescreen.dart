@@ -74,28 +74,28 @@ class _AddImageScreenState extends State<AddImageScreen> {
   Widget build(BuildContext context) {
     final hasImage = _selectedFruitImage != null;
 
+    // العرض هو عرض الشاشة بسقف ثابت، فمش محتاج
+    // قياس قيود الأب.
+    final width = math.min(1.sw, AppSpacing.maxContentWidth);
+
+    // ثابت دايماً، فالهيدر مايتحركش لما الصورة تتختار
+    final contentTop = AppSpacing.cornerLogoHeight;
+
     return Scaffold(
       backgroundColor: AppColors.white,
       body: SafeArea(
         bottom: false,
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final width = math.min(constraints.maxWidth, AppSpacing.maxContentWidth);
-
-            // ثابت دايماً، فالهيدر مايتحركش لما الصورة تتختار
-            final contentTop = AppSpacing.cornerLogoSize.h;
-
-            return Center(
+        child: Center(
               child: SizedBox(
                 width: width,
                 child: Stack(
                   children: [
                     Positioned(
                       top: 0,
-                      left: 8.w,
+                      left: AppSpacing.cornerLogoLeftInset,
                       child: SizedBox(
-                        width: AppSpacing.cornerLogoSize.w,
-                        height: AppSpacing.cornerLogoSize.h,
+                        width: AppSpacing.cornerLogoWidth,
+                        height: AppSpacing.cornerLogoHeight,
                         child: SvgPicture.asset(
                           AppAssets.fruitLensLogo,
                           fit: BoxFit.contain,
@@ -113,12 +113,19 @@ class _AddImageScreenState extends State<AddImageScreen> {
                             subtitleWidth: AppSpacing.headerSubtitleWidth,
                           ),
                           // المسافة بين الـ subtitle والصندوق (غيّر الرقم زي ما تحب)
-                          SizedBox(height: (hasImage ? AppSpacing.iconTextGap : 28).h),
+                          SizedBox(
+                            height: hasImage
+                                ? AppSpacing.iconTextGapHeight
+                                : AppSpacing.headerBoxGap,
+                          ),
                           FruitImagePickerBox(
                             initialImage: _selectedFruitImage,
-                            width: math.min(AppSpacing.dashedBoxWidth.w, width - 36.w),
-                            height: AppSpacing.dashedBoxHeight.h,
-                            borderRadius: AppSpacing.cardRadius.r,
+                            width: math.min(
+                              AppSpacing.dashedBoxWidth,
+                              width - AppSpacing.dashedBoxSideInset,
+                            ),
+                            height: AppSpacing.dashedBoxHeight,
+                            borderRadius: AppSpacing.cardRadius,
                             onImageSelected: (file) {
                               setState(() {
                                 _selectedFruitImage = file;
@@ -127,13 +134,13 @@ class _AddImageScreenState extends State<AddImageScreen> {
                             },
                           ),
                           if (hasImage) ...[
-                            SizedBox(height: 10.h),
+                            SizedBox(height: AppSpacing.identifyButtonTopGap),
                             SizedBox(
                               width: math.min(
-                                AppSpacing.identifyButtonWidth.w,
-                                width - 48.w,
+                                AppSpacing.identifyButtonWidth,
+                                width - AppSpacing.pagePaddingWidth * 2,
                               ),
-                              height: AppSpacing.identifyButtonHeight.h,
+                              height: AppSpacing.identifyButtonHeight,
                               child: ElevatedButton(
                                 onPressed: _isLoading
                                     ? null
@@ -144,7 +151,7 @@ class _AddImageScreenState extends State<AddImageScreen> {
                                   elevation: 0,
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(
-                                      AppSpacing.smallButtonRadius.r,
+                                      AppSpacing.smallButtonRadius,
                                     ),
                                   ),
                                 ),
@@ -155,10 +162,14 @@ class _AddImageScreenState extends State<AddImageScreen> {
                                       _isLoading
                                           ? 'Identifying...'
                                           : 'Identify Fruit',
-style: AppTextStyles.button().copyWith(fontSize: 16.sp),
+style: AppTextStyles.identifyButton(),
                                     ),
-                                    SizedBox(width: 10.w),
-SvgPicture.asset(AppIcons.arrowRight, width: 18.w, height: 18.h),
+                                    SizedBox(width: AppSpacing.identifyButtonIconGap),
+SvgPicture.asset(
+                                      AppIcons.arrowRight,
+                                      width: AppSpacing.identifyArrowWidth,
+                                      height: AppSpacing.identifyArrowHeight,
+                                    ),
                                   ],
                                 ),
                               ),
@@ -169,14 +180,16 @@ SvgPicture.asset(AppIcons.arrowRight, width: 18.w, height: 18.h),
                           Expanded(
                             child: Padding(
                               padding: EdgeInsets.only(
-                                top: (hasImage ? 8 : 0).h,
-                                bottom: AppSpacing.pagePadding.h,
+                                top: hasImage
+                                    ? AppSpacing.illustrationTopGapWithImage
+                                    : 0,
+                                bottom: AppSpacing.pagePaddingHeight,
                               ),
                               child: Align(
                                 alignment: Alignment.bottomCenter,
                                 child: Image.asset(
                                   AppAssets.addImageFruitArrangement,
-                                  width: AppSpacing.addImageIllustrationWidth.w,
+                                  width: AppSpacing.addImageIllustrationWidth,
                                   fit: BoxFit.contain,
                                 ),
                               ),
@@ -202,8 +215,6 @@ SvgPicture.asset(AppIcons.arrowRight, width: 18.w, height: 18.h),
                   ],
                 ),
               ),
-            );
-          },
         ),
       ),
     );

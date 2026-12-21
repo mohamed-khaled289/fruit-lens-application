@@ -2,7 +2,6 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/core/core.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 /// Displays the "Smart Fruit Recognition" title and a subtitle below it.
 class ScreenHeader extends StatelessWidget {
@@ -10,12 +9,15 @@ class ScreenHeader extends StatelessWidget {
     super.key,
     required this.subtitle,
     required this.maxWidth,
-    this.subtitleWidth = AppSpacing.defaultHeaderSubtitleWidth,
+    this.subtitleWidth,
   });
 
   final String subtitle;
   final double maxWidth;
-  final double subtitleWidth;
+
+  /// عرض النص الفرعي جاهز بالتظبيط من AppSpacing،
+  /// ولو ما اتبعتش بيبقى العرض الافتراضي من الكور.
+  final double? subtitleWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -24,32 +26,28 @@ class ScreenHeader extends StatelessWidget {
       children: [
         Text.rich(
           TextSpan(
-style: AppTextStyles.headline().copyWith(
-              fontSize: 42.sp,
-              fontWeight: FontWeight.w900,
-              height: 1.14,
-            ),
-            children: const [
+style: AppTextStyles.headline(),
+            children: [
               TextSpan(text: 'Smart '),
               TextSpan(
                 text: 'Fruit\n',
-                style: TextStyle(color: AppColors.brightGreen),
+                style: AppTextStyles.accentWord(),
               ),
               TextSpan(text: 'Recognition'),
             ],
           ),
           textAlign: TextAlign.center,
         ),
-        SizedBox(height: 10.h),
+        SizedBox(height: AppSpacing.headerTitleSubtitleGap),
         SizedBox(
-          width: math.min(subtitleWidth.w, maxWidth - 16.w),
+          width: math.min(
+            subtitleWidth ?? AppSpacing.defaultHeaderSubtitleWidth,
+            maxWidth - AppSpacing.headerSubtitleSideInset,
+          ),
           child: Text(
             subtitle,
             textAlign: TextAlign.center,
-style: AppTextStyles.subtitle().copyWith(
-              height: 1.3,
-              color: AppColors.black,
-            ),
+style: AppTextStyles.subtitle(),
           ),
         ),
       ],

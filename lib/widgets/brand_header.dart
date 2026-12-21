@@ -3,43 +3,25 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/core/core.dart';
 import 'package:flutter_application_1/models/brand_screen_content.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class BrandHeader extends StatelessWidget {
   const BrandHeader({
     required this.content,
     required this.width,
-    this.titleFontSize = 52,
-    this.subtitleFontSize = 16,
-    this.titleLineHeight = 1,
-    this.subtitleWidth,
     super.key,
   });
 
   final BrandScreenmodel content;
   final double width;
-  final double titleFontSize;
-  final double subtitleFontSize;
-  final double titleLineHeight;
-  final double? subtitleWidth;
 
   @override
   Widget build(BuildContext context) {
-final titleStyle = AppTextStyles.splashTitle().copyWith(
-      fontSize: titleFontSize.sp,
-      fontWeight: FontWeight.w800,
-      height: titleLineHeight,
-    );
+final titleStyle = AppTextStyles.splashTitle();
     final accent = content.accentWord;
     var accentStart = -1;
     if (accent != null && accent.isNotEmpty) {
       accentStart = content.title.indexOf(accent);
-    }
-
-    var targetSubtitleWidth = width;
-    if (subtitleWidth != null) {
-      targetSubtitleWidth = math.min(subtitleWidth!, width);
     }
 
     return SizedBox(
@@ -49,9 +31,9 @@ final titleStyle = AppTextStyles.splashTitle().copyWith(
         children: [
           SvgPicture.asset(
             content.logoAsset,
-            width: math.min(width, AppSpacing.logoImageBoxSize.w),
+            width: math.min(width, AppSpacing.logoImageBoxWidth),
           ),
-          SizedBox(height: 12.h),
+          SizedBox(height: AppSpacing.brandLogoTitleGap),
           if (accent == null || accentStart < 0)
             Text(content.title, style: titleStyle, textAlign: TextAlign.center)
           else
@@ -62,7 +44,7 @@ final titleStyle = AppTextStyles.splashTitle().copyWith(
                   TextSpan(text: content.title.substring(0, accentStart)),
                   TextSpan(
                     text: accent,
-                    style: const TextStyle(color: AppColors.brightGreen),
+                    style: AppTextStyles.accentWord(),
                   ),
                   TextSpan(
                     text: content.title.substring(accentStart + accent.length),
@@ -71,17 +53,13 @@ final titleStyle = AppTextStyles.splashTitle().copyWith(
               ),
               textAlign: TextAlign.center,
             ),
-          SizedBox(height: 8.h),
+          SizedBox(height: AppSpacing.brandTitleSubtitleGap),
           SizedBox(
-            width: targetSubtitleWidth,
+            width: width,
             child: Text(
               content.subtitle,
               textAlign: TextAlign.center,
-style: AppTextStyles.splashSubtitle().copyWith(
-                fontSize: subtitleFontSize.sp,
-                height: 1.35,
-                color: AppColors.black,
-              ),
+style: AppTextStyles.splashSubtitle(),
             ),
           ),
         ],

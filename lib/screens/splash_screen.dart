@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_1/core/core.dart';
 import 'package:flutter_application_1/models/brand_screen_content.dart';
 import 'package:flutter_application_1/widgets/brand_header.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -59,9 +58,9 @@ class _SplashScreenState extends State<SplashScreen> {
                 width: width,
                 child: Column(
                   children: [
-                    SizedBox(height: AppSpacing.splashTopGap.h),
+                    SizedBox(height: AppSpacing.splashTopGap),
                     BrandHeader(content: _content, width: width),
-                    SizedBox(height: AppSpacing.splashLoadingGap.h),
+                    SizedBox(height: AppSpacing.splashLoadingGap),
                     ShaderMask(
                       blendMode: BlendMode.srcIn,
                       shaderCallback: (bounds) => const LinearGradient(
@@ -90,7 +89,7 @@ class _SplashScreenState extends State<SplashScreen> {
                               width: width,
                               height: width,
                               child: Padding(
-                                padding: const EdgeInsets.only(bottom: 90),
+                                padding: EdgeInsets.only(bottom: AppSpacing.splashImageBottomPadding),
                                 child: Image.asset(
                                   _content.imageAsset,
                                   fit: BoxFit.contain,

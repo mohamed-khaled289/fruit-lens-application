@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -17,14 +18,14 @@ class FruitImagePickerBox extends StatefulWidget {
     super.key,
     required this.onImageSelected,
     this.initialImage,
-    this.width = AppSpacing.dashedBoxWidth,
-    this.height = AppSpacing.dashedBoxHeight,
-    this.borderRadius = AppSpacing.cardRadius,
+    this.width,
+    this.height,
+    this.borderRadius,
     this.borderColor = AppColors.pickerBorder,
     this.accentColor = AppColors.buttonGreen,
     this.buttonText = 'Add an Image',
-    this.maxWidth = 1600,
-    this.imageQuality = 85,
+    this.maxWidth = AppSpacing.pickedImageMaxWidth,
+    this.imageQuality = AppSpacing.pickedImageQuality,
     this.galleryCardModel,
     this.cameraCardModel,
     this.removeCardModel,
@@ -32,9 +33,11 @@ class FruitImagePickerBox extends StatefulWidget {
 
   final ValueChanged<XFile?> onImageSelected;
   final XFile? initialImage;
-  final double width;
-  final double height;
-  final double borderRadius;
+  /// مقاسات الصندوق جاهزة بالتظبيط من AppSpacing،
+  /// ولو ما اتبعتتش بتتاخد القيم الافتراضية من الكور.
+  final double? width;
+  final double? height;
+  final double? borderRadius;
   final Color borderColor;
   final Color accentColor;
   final String buttonText;
@@ -139,8 +142,8 @@ class _FruitImagePickerBoxState extends State<FruitImagePickerBox> {
         SourceCardModel(
           leading: SvgPicture.asset(
             AppIcons.gallery,
-            width: AppSpacing.sourceLeadingIconSize.w,
-            height: AppSpacing.sourceLeadingIconSize.h,
+            width: AppSpacing.sourceLeadingIconWidth,
+            height: AppSpacing.sourceLeadingIconHeight,
             fit: BoxFit.contain,
           ),
           title: 'Choose from Gallery',
@@ -160,8 +163,8 @@ class _FruitImagePickerBoxState extends State<FruitImagePickerBox> {
         SourceCardModel(
           leading: SvgPicture.asset(
             AppIcons.camera,
-            width: AppSpacing.sourceLeadingIconSize.w,
-            height: AppSpacing.sourceLeadingIconSize.h,
+            width: AppSpacing.sourceLeadingIconWidth,
+            height: AppSpacing.sourceLeadingIconHeight,
             fit: BoxFit.contain,
           ),
           title: 'Take a Photo',
@@ -180,9 +183,9 @@ class _FruitImagePickerBoxState extends State<FruitImagePickerBox> {
       } else {
         options.add(
           SourceCardModel(
-            leading: Icon(
-              size: AppSpacing.sourceIconSize.r,
-              Icons.delete_outline,
+leading: Icon(
+              size: AppSpacing.deleteIconSize,
+              AppIcons.delete,
               color: AppColors.error,
             ),
             title: 'Remove Image',
@@ -210,7 +213,8 @@ class _FruitImagePickerBoxState extends State<FruitImagePickerBox> {
           maxWidth = constraints.maxWidth;
         }
 
-        final boxWidth = math.min(widget.width, maxWidth);
+        final boxWidth =
+            math.min(widget.width ?? AppSpacing.dashedBoxWidth, maxWidth);
 
         VoidCallback? onBoxTap;
         if (!_isLoading) {
@@ -226,13 +230,15 @@ class _FruitImagePickerBoxState extends State<FruitImagePickerBox> {
           onTap: onBoxTap,
           child: Container(
             width: boxWidth,
-            height: widget.height,
+            height: widget.height ?? AppSpacing.dashedBoxHeight,
             decoration: BoxDecoration(
               color: boxColor,
-              borderRadius: BorderRadius.circular(widget.borderRadius),
+              borderRadius: BorderRadius.circular(
+                widget.borderRadius ?? AppSpacing.cardRadius,
+              ),
               border: Border.all(
                 color: widget.borderColor,
-                width: AppSpacing.dashedBorderWidth.r.clamp(1.0, 1.5),
+                width: AppSpacing.dashedBorderWidth.clamp(1.0, 1.5),
               ),
             ),
             clipBehavior: Clip.antiAlias,
@@ -247,10 +253,10 @@ class _FruitImagePickerBoxState extends State<FruitImagePickerBox> {
     if (_isLoading || (_selectedImage != null && _imageBytes == null)) {
       return Center(
         child: SizedBox(
-          width: 28.w.clamp(20.0, 36.0),
-          height: 28.h.clamp(20.0, 36.0),
+          width: AppSpacing.loadingIndicatorWidth.clamp(20.0, 36.0),
+          height: AppSpacing.loadingIndicatorHeight.clamp(20.0, 36.0),
           child: CircularProgressIndicator(
-            strokeWidth: 2.6.r.clamp(2.0, 4.0),
+            strokeWidth: AppSpacing.loadingStrokeWidth.clamp(2.0, 4.0),
             color: widget.accentColor,
           ),
         ),
@@ -267,30 +273,31 @@ class _FruitImagePickerBoxState extends State<FruitImagePickerBox> {
   Widget _buildEmptyState() {
     return Padding(
       padding: EdgeInsets.symmetric(
-        horizontal: AppSpacing.cardPadding.w,
-        vertical: 12.h,
+        horizontal: AppSpacing.cardPadding,
+        vertical: AppSpacing.pickerEmptyVerticalPadding,
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           SvgPicture.asset(
             AppIcons.imagePlaceholder,
-            width: AppSpacing.placeholderIconSize.w.clamp(32.0, 54.0),
-            height: AppSpacing.placeholderIconSize.h.clamp(32.0, 54.0),
+            width: AppSpacing.placeholderIconWidth.clamp(32.0, 54.0),
+            height: AppSpacing.placeholderIconHeight.clamp(32.0, 54.0),
             fit: BoxFit.contain,
           ),
-          SizedBox(height: 20.h),
+          SizedBox(height: AppSpacing.placeholderButtonGap),
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 50.w, vertical: 12.h),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppSpacing.addImageButtonHorizontalPadding,
+              vertical: AppSpacing.addImageButtonVerticalPadding,
+            ),
             decoration: BoxDecoration(
               color: AppColors.buttonGreen,
-              borderRadius: BorderRadius.circular(
-                AppSpacing.smallButtonRadius.r,
-              ),
+              borderRadius: BorderRadius.circular(AppSpacing.smallButtonRadius),
             ),
             child: Text(
               widget.buttonText,
-              style: AppTextStyles.addImageButton(),
+style: AppTextStyles.addImageButton(),
             ),
           ),
         ],
@@ -304,15 +311,15 @@ class _FruitImagePickerBoxState extends State<FruitImagePickerBox> {
       children: [
         Image.memory(_imageBytes!, fit: BoxFit.contain),
         Positioned(
-          top: 8.h,
-          right: 8.w,
+          top: AppSpacing.editButtonTopInset,
+          right: AppSpacing.editButtonRightInset,
           child: CircleAvatar(
-            radius: 18.r.clamp(14.0, 24.0),
+            radius: AppSpacing.editButtonRadius.clamp(14.0, 24.0),
             backgroundColor: AppColors.overlayBlack54,
             child: IconButton(
               padding: EdgeInsets.zero,
-              iconSize: 18.r.clamp(14.0, 24.0),
-              icon: const Icon(Icons.edit, color: AppColors.white),
+              iconSize: AppSpacing.editIconSize.clamp(14.0, 24.0),
+              icon: const Icon(AppIcons.edit, color: AppColors.white),
               onPressed: _showSourceSheet,
             ),
           ),

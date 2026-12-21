@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/core/core.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class ResultAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -19,16 +18,20 @@ class ResultAppBar extends StatelessWidget implements PreferredSizeWidget {
       centerTitle: true,
       leading: IconButton(
         onPressed: () => Navigator.pop(context),
-        icon: SvgPicture.asset(AppIcons.arrowBack, width: AppSpacing.topBarIconSize.w, height: AppSpacing.topBarIconSize.h),
+        icon: SvgPicture.asset(
+          AppIcons.arrowBack,
+          width: AppSpacing.topBarIconWidth,
+          height: AppSpacing.topBarIconHeight,
+        ),
       ),
       title: Text.rich(
         TextSpan(
 style: AppTextStyles.topBarTitle(),
-          children: const [
+          children: [
             TextSpan(text: 'Fruit'),
             TextSpan(
               text: 'Lens',
-              style: TextStyle(color: AppColors.brightGreen),
+              style: AppTextStyles.accentWord(),
             ),
           ],
         ),

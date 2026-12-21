@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/core/core.dart';
 
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class FruitNotFoundDialog extends StatelessWidget {
   const FruitNotFoundDialog({
@@ -20,16 +19,21 @@ class FruitNotFoundDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: AppSpacing.dialogWidth.w,
-      constraints: BoxConstraints(minHeight: AppSpacing.dialogMinHeight.h),
-      padding: EdgeInsets.fromLTRB(20.w, 22.h, 20.w, 20.h),
+      width: AppSpacing.dialogWidth,
+      constraints: BoxConstraints(minHeight: AppSpacing.dialogMinHeight),
+      padding: EdgeInsets.fromLTRB(
+        AppSpacing.dialogPaddingWidth,
+        AppSpacing.dialogTopPadding,
+        AppSpacing.dialogPaddingWidth,
+        AppSpacing.dialogBottomPadding,
+      ),
       decoration: BoxDecoration(
         color: AppColors.white,
-        borderRadius: BorderRadius.circular(AppSpacing.dialogRadius.r),
+        borderRadius: BorderRadius.circular(AppSpacing.dialogRadius),
         boxShadow: [
           BoxShadow(
             color: AppColors.dialogShadow,
-            blurRadius: 23,
+            blurRadius: AppSpacing.dialogShadowBlur,
           ),
         ],
       ),
@@ -37,39 +41,43 @@ class FruitNotFoundDialog extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (imageAsset != null)
-            Image.asset(imageAsset!, height: 120.h, fit: BoxFit.contain)
+            Image.asset(
+              imageAsset!,
+              height: AppSpacing.dialogImageHeight,
+              fit: BoxFit.contain,
+            )
           else
             SizedBox(
-              width: AppSpacing.dialogWidth.w,
-              height: 150.h,
+              width: AppSpacing.dialogWidth,
+              height: AppSpacing.dialogWarningImageHeight,
               child: Stack(
                 alignment: Alignment.center,
                 children: [
                   Image.asset(
                     AppAssets.unsupportedFruitWarning,
-                    width: 255.w,
-                    height: 150.h,
+                    width: AppSpacing.dialogWarningImageWidth,
+                    height: AppSpacing.dialogWarningImageHeight,
                     fit: BoxFit.contain,
                   ),
                 ],
               ),
             ),
-          SizedBox(height: AppSpacing.iconTextGap.h),
+          SizedBox(height: AppSpacing.iconTextGapHeight),
           Text(
             title,
             textAlign: TextAlign.center,
 style: AppTextStyles.dialogTitle(),
           ),
-          SizedBox(height: 8.h),
+          SizedBox(height: AppSpacing.dialogMessageTopGap),
           Text(
             message,
             textAlign: TextAlign.center,
 style: AppTextStyles.dialogBody(),
           ),
-          SizedBox(height: 22.h),
+          SizedBox(height: AppSpacing.dialogButtonTopGap),
           SizedBox(
-            width: AppSpacing.dialogButtonWidth.w,
-            height: AppSpacing.dialogButtonHeight.h,
+            width: AppSpacing.dialogButtonWidth,
+            height: AppSpacing.dialogButtonHeight,
             child: ElevatedButton(
               onPressed: onOk,
               style: ElevatedButton.styleFrom(
@@ -77,7 +85,7 @@ style: AppTextStyles.dialogBody(),
                 foregroundColor: AppColors.onPrimary,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AppSpacing.buttonRadius.r),
+                  borderRadius: BorderRadius.circular(AppSpacing.buttonRadius),
                 ),
               ),
 child: Text(
