@@ -118,8 +118,12 @@ class ResultScreen extends StatelessWidget {
                       onPressed: () => Navigator.pop(context),
                       icon: SvgPicture.asset(
                         AppIcons.reclassify,
-                        width: AppSpacing.buttonArrowWidth,
-                        height: AppSpacing.buttonArrowHeight,
+                        width: AppSpacing.classifyAnotherIconSize,
+                        height: AppSpacing.classifyAnotherIconSize,
+                        colorFilter: const ColorFilter.mode(
+                          AppColors.onPrimary,
+                          BlendMode.srcIn,
+                        ),
                       ),
                       label: Text(
                         'Classify Another Image',
