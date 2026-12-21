@@ -18,7 +18,7 @@ abstract final class AppSpacing {
 
   // حشوة الصفحة من الناحيتين ومن تحت.
   static double get pagePaddingWidth => 2.w;
-  static double get pagePaddingHeight => 4.h;
+  static double get pagePaddingHeight => 12.h;
   static double get illustrationBottomGapWithImage => 6.h;
 
   /// الحشوة الأفقية جوه الكروت.
@@ -213,7 +213,7 @@ abstract final class AppSpacing {
   static double get confidenceVerticalPadding => 7.h;
   static double get confidenceIconSize => 18.r;
   static double get confidenceIconGap => 4.w;
-  static double get resultCardTopGap => 22.h;
+  static double get resultCardTopGap => 0.h;
   static double get resultCardVerticalPadding => 8.h;
 
   /// البادينج الموحّد حوالين كارد بيانات النتيجة من كل الجهات.

@@ -104,7 +104,7 @@ class ResultScreen extends StatelessWidget {
                       ],
                     ),
                   ),
-                  SizedBox(height: AppSpacing.resultCardTopGap),
+                  // SizedBox(height: AppSpacing.resultCardTopGap),
 
                   // كارد المعلومات
                   FruitInfoCard(result: result),
@@ -125,8 +125,9 @@ class ResultScreen extends StatelessWidget {
                           BlendMode.srcIn,
                         ),
                       ),
+
                       label: Text(
-                        'Classify Another Image',
+                        '  Classify Another Image',
                         style: AppTextStyles.button(),
                       ),
                       style: ElevatedButton.styleFrom(
