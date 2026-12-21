@@ -27,6 +27,7 @@ class GetStartedScreen extends StatelessWidget {
                 SizedBox(height: AppSpacing.getStartedTopGap),
                 Image.asset(
                   AppAssets.fruitLensLogo,
+                  filterQuality: FilterQuality.high,
                   height: AppSpacing.logoImageBoxHeight,
                   width: math.min(width, AppSpacing.logoImageBoxWidth),
                 ),
