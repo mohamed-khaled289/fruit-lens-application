@@ -55,6 +55,9 @@ abstract final class AppSpacing {
   static const defaultHeaderSubtitleWidth = 260.0;
   static const getStartedSubtitleWidth = 250.0;
   static const getStartedButtonWidth = 263.0;
+  // صورة الفاكهة تحت صندوق إضافة صورة: عرضها في التصميم
+  // حوالي 300، وبتقعد تحت بمسافة pagePadding من آخر الشاشة.
+  static const addImageIllustrationWidth = 300.0;
   static const identifyButtonWidth = 248.0;
   static const identifyButtonHeight = 48.0;
   static const resultImageHeight = 170.0;
