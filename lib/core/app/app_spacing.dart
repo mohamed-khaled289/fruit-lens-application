@@ -159,6 +159,12 @@ abstract final class AppSpacing {
   static double get splashLoadingTop => 488.h;
   static double get splashLoadingLeft => 150.w;
 
+  static double get splashLeafWidth => 34.34.w;
+  static double get splashLeafHeight => 30.61.h;
+  static double get splashLeafTop => 280.h;
+  static double get splashLeafLeft => 320.w;
+  static double get splashLeafRotation => -2.8773;
+
   // شاشة البدء.
   static double get getStartedTopGap => 58.h;
   static double get getStartedBasketTopGap => 28.h;

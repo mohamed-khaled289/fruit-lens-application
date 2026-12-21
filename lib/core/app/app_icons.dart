@@ -33,6 +33,9 @@ abstract final class AppIcons {
   /// أيقونة الكاميرا في بطاقة اختيار مصدر الصورة.
   static const camera = 'assets/icons/camera.svg';
 
+  /// ورقة زخرفية جنب عنوان FruitLens في شاشة البداية.
+  static const splashTitleLeaf = 'assets/icons/splash_title_leaf.svg';
+
   /// أيقونة صف السعرات في شاشة النتيجة.
   static const calories = 'assets/icons/calories_icon.svg';
 

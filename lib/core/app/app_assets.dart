@@ -30,5 +30,5 @@ abstract final class AppAssets {
       'assets/images/${fruitName.toLowerCase()}.png';
 
   // الشعار المتجه (باقي الأيقونات في AppIcons)
-  static const fruitLensLogo = 'assets/icons/fruitlens_logo.svg';
+  static const fruitLensLogo = 'assets/icons/fruitlens_logo.png';
 }
