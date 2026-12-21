@@ -45,6 +45,11 @@ abstract final class AppSpacing {
   static const welcomeBasketWidth = 360.0;
   static const welcomeBasketHeight = 327.0;
 
+  // العرض اللي السلة بتظهر بيه فعليًا في الشاشة (أصغر من صندوق
+  // التصميم، زي ما كانت قبل قصّ الفراغ الشفاف من الصورة).
+  static const welcomeBasketDisplayWidth = 305.0;
+  static const welcomeBasketDisplayHeight = 239.0;
+
   // مقاسات متكررة في الشاشات، بأسماء معبّرة عن مكانها.
   static const maxContentWidth = 520.0;
   static const smallButtonRadius = 12.0;
@@ -55,9 +60,10 @@ abstract final class AppSpacing {
   static const defaultHeaderSubtitleWidth = 260.0;
   static const getStartedSubtitleWidth = 250.0;
   static const getStartedButtonWidth = 263.0;
-  // صورة الفاكهة تحت صندوق إضافة صورة: عرضها في التصميم
-  // حوالي 300، وبتقعد تحت بمسافة pagePadding من آخر الشاشة.
-  static const addImageIllustrationWidth = 300.0;
+  // صورة الفاكهة تحت صندوق إضافة صورة: عرضها عرض الشاشة
+  // ناقص حشوة الصفحة من الناحيتين (393 - 24 - 24)،
+  // وبتقعد تحت بمسافة pagePadding من آخر الشاشة.
+  static const addImageIllustrationWidth = 345.0;
   static const identifyButtonWidth = 248.0;
   static const identifyButtonHeight = 48.0;
   static const resultImageHeight = 170.0;
