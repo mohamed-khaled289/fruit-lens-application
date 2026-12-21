@@ -11,24 +11,24 @@ class GetStartedScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // العرض هو عرض الشاشة بسقف ثابت، فمش محتاج
+    // قياس قيود الأب.
+    final width = math.min(1.sw, AppSpacing.maxContentWidth);
+
     return Scaffold(
       backgroundColor: AppColors.white,
       body: SafeArea(
         bottom: false,
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final width = math.min(constraints.maxWidth, AppSpacing.maxContentWidth);
-
-            return Center(
+        child: Center(
               child: SizedBox(
                 width: width,
                 child: Column(
                   children: [
-                    SizedBox(height: 58.h),
+                    SizedBox(height: AppSpacing.getStartedTopGap),
                     SvgPicture.asset(
                       AppAssets.fruitLensLogo,
-                      height: AppSpacing.logoImageBoxSize.h,
-                      width: math.min(width, AppSpacing.logoImageBoxSize.w),
+                      height: AppSpacing.logoImageBoxHeight,
+                      width: math.min(width, AppSpacing.logoImageBoxWidth),
                     ),
                     ScreenHeader(
                       subtitle:
@@ -36,16 +36,16 @@ class GetStartedScreen extends StatelessWidget {
                       maxWidth: width,
                       subtitleWidth: AppSpacing.getStartedSubtitleWidth,
                     ),
-                    SizedBox(height: 28.h),
+                    SizedBox(height: AppSpacing.getStartedBasketTopGap),
                     Expanded(
                       child: Center(
                         child: Padding(
-padding: EdgeInsets.only(top: 12.h),
+padding: EdgeInsets.only(top: AppSpacing.getStartedBasketTopPadding),
                           child: FittedBox(
                             fit: BoxFit.contain,
                             child: SizedBox(
-                              width: AppSpacing.welcomeBasketDisplayWidth.w,
-                              height: AppSpacing.welcomeBasketDisplayHeight.h,
+                              width: AppSpacing.welcomeBasketDisplayWidth,
+                              height: AppSpacing.welcomeBasketDisplayHeight,
                               child: Image.asset(
                                 AppAssets.welcomeFruitBasket,
                                 fit: BoxFit.contain,
@@ -57,12 +57,15 @@ padding: EdgeInsets.only(top: 12.h),
                     ),
                     Padding(
                       padding: EdgeInsets.only(
-                        top: 24.h,
-                        bottom: 42.h,
+                        top: AppSpacing.pagePaddingHeight,
+                        bottom: AppSpacing.getStartedButtonBottomPadding,
                       ),
                       child: SizedBox(
-                        width: math.min(AppSpacing.getStartedButtonWidth.w, width - 48.w),
-                        height: AppSpacing.primaryButtonHeight.h,
+                        width: math.min(
+                          AppSpacing.getStartedButtonWidth,
+                          width - AppSpacing.pagePaddingWidth * 2,
+                        ),
+                        height: AppSpacing.primaryButtonHeight,
                         child: ElevatedButton(
                           onPressed: () {
                             Navigator.pushNamed(context, AppRoutes.addImage);
@@ -72,7 +75,7 @@ padding: EdgeInsets.only(top: 12.h),
                             foregroundColor: AppColors.onPrimary,
 
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(AppSpacing.buttonRadius.r),
+                              borderRadius: BorderRadius.circular(AppSpacing.buttonRadius),
                             ),
                           ),
                           child: FittedBox(
@@ -84,8 +87,12 @@ Text(
                                   'Get started',
                                   style: AppTextStyles.button(),
                                 ),
-                                SizedBox(width: 18.w),
-                                SvgPicture.asset(AppIcons.arrowRight, width: 22.w, height: 22.h),
+                                SizedBox(width: AppSpacing.buttonIconGap),
+                                SvgPicture.asset(
+                                  AppIcons.arrowRight,
+                                  width: AppSpacing.buttonArrowWidth,
+                                  height: AppSpacing.buttonArrowHeight,
+                                ),
                               ],
                             ),
                           ),
@@ -95,8 +102,6 @@ Text(
                   ],
                 ),
               ),
-            );
-          },
         ),
       ),
     );

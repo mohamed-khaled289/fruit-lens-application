@@ -5,7 +5,6 @@ import 'package:flutter_application_1/core/core.dart';
 import 'package:flutter_application_1/models/fruitmodels.dart';
 import 'package:flutter_application_1/widgets/ResultAppBar.dart';
 import 'package:flutter_application_1/widgets/showchoosenfrutdata.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class ResultScreen extends StatelessWidget {
@@ -29,47 +28,56 @@ class ResultScreen extends StatelessWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: AppSpacing.maxContentWidth),
             child: SingleChildScrollView(
-              padding: EdgeInsets.fromLTRB(AppSpacing.pagePadding.w, 4.h, AppSpacing.pagePadding.w, AppSpacing.pagePadding.h),
+              padding: EdgeInsets.fromLTRB(
+                AppSpacing.pagePaddingWidth,
+                AppSpacing.resultTopPadding,
+                AppSpacing.pagePaddingWidth,
+                AppSpacing.pagePaddingHeight,
+              ),
               child: Column(
                 children: [
                   // صورة الفاكهة
                   SizedBox(
                     width: double.infinity,
-                    height: AppSpacing.resultImageHeight.h,
+                    height: AppSpacing.resultImageHeight,
                     child: Image.memory(
                       imageBytes,
                       fit: BoxFit.contain,
                       errorBuilder: (_, _, _) => Icon(
-                        Icons.image_not_supported,
-                        size: 60.r,
+                        AppIcons.brokenImage,
+                        size: AppSpacing.brokenImageIconSize,
                         color: AppColors.grey,
                       ),
                     ),
                   ),
-                  SizedBox(height: 6.h),
+                  SizedBox(height: AppSpacing.resultNameTopGap),
 
                   // الاسم
                   Text(
                     result.name,
 style: AppTextStyles.fruitName(),
                   ),
-                  SizedBox(height: 10.h),
+                  SizedBox(height: AppSpacing.confidenceTopGap),
 
                   // Confidence
                   Container(
                     padding: EdgeInsets.symmetric(
-                      horizontal: AppSpacing.cardPadding.w,
-                      vertical: 7.h,
+                      horizontal: AppSpacing.cardPadding,
+                      vertical: AppSpacing.confidenceVerticalPadding,
                     ),
                     decoration: BoxDecoration(
                       color: AppColors.confidenceBackground,
-                      borderRadius: BorderRadius.circular(AppSpacing.pillRadius.r),
+                      borderRadius: BorderRadius.circular(AppSpacing.pillRadius),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.check_box, size: 18.r, color: AppColors.brightGreen),
-                        SizedBox(width: 4.w),
+                        Icon(
+                          AppIcons.checked,
+                          size: AppSpacing.confidenceIconSize,
+                          color: AppColors.brightGreen,
+                        ),
+                        SizedBox(width: AppSpacing.confidenceIconGap),
                         Text(
                           'Confidence: ${result.confidence.toStringAsFixed(1)}%',
 style: AppTextStyles.confidence(),
@@ -77,19 +85,23 @@ style: AppTextStyles.confidence(),
                       ],
                     ),
                   ),
-                  SizedBox(height: 22.h),
+                  SizedBox(height: AppSpacing.resultCardTopGap),
 
                   // كارد المعلومات
                   FruitInfoCard(result: result),
-                  SizedBox(height: AppSpacing.pagePadding.h),
+                  SizedBox(height: AppSpacing.pagePaddingHeight),
 
                   // زرار الرجوع
                   SizedBox(
                     width: double.infinity,
-                    height: AppSpacing.classifyButtonHeight.h,
+                    height: AppSpacing.classifyButtonHeight,
                     child: ElevatedButton.icon(
                       onPressed: () => Navigator.pop(context),
-                      icon: SvgPicture.asset(AppIcons.reclassify, width: 22.w, height: 22.h),
+                      icon: SvgPicture.asset(
+                    AppIcons.reclassify,
+                    width: AppSpacing.buttonArrowWidth,
+                    height: AppSpacing.buttonArrowHeight,
+                  ),
                       label: Text(
                         'Classify Another Image',
 style: AppTextStyles.button(),
@@ -99,7 +111,7 @@ style: AppTextStyles.button(),
                         foregroundColor: AppColors.onPrimary,
                         elevation: 0,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(AppSpacing.buttonRadius.r),
+                          borderRadius: BorderRadius.circular(AppSpacing.buttonRadius),
                         ),
                       ),
                     ),
