@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/core/app/app_routes.dart';
+import 'package:flutter_application_1/core/core.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 void main() {
@@ -12,7 +12,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
-      designSize: const Size(393, 852),
+      designSize: const Size(AppSpacing.designWidth, AppSpacing.designHeight),
       minTextAdapt: true,
       builder: (context, child) {
         return MaterialApp(
