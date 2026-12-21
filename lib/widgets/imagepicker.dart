@@ -205,7 +205,7 @@ leading: Icon(
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        var maxWidth = MediaQuery.sizeOf(context).width;
+        var maxWidth = 1.sw;
         if (constraints.hasBoundedWidth && constraints.maxWidth.isFinite) {
           maxWidth = constraints.maxWidth;
         }
