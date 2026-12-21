@@ -3,7 +3,6 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/core/core.dart';
 import 'package:flutter_application_1/models/brand_screen_content.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 class BrandHeader extends StatelessWidget {
   const BrandHeader({
@@ -29,7 +28,7 @@ final titleStyle = AppTextStyles.splashTitle();
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          SvgPicture.asset(
+          Image.asset(
             content.logoAsset,
             width: math.min(width, AppSpacing.logoImageBoxWidth),
           ),
