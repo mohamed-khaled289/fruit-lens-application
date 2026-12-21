@@ -86,135 +86,135 @@ class _AddImageScreenState extends State<AddImageScreen> {
       body: SafeArea(
         bottom: false,
         child: Center(
-              child: SizedBox(
-                width: width,
-                child: Stack(
-                  children: [
-                    Positioned(
-                      top: 0,
-                      left: AppSpacing.cornerLogoLeftInset,
-                      child: SizedBox(
-                        width: AppSpacing.cornerLogoWidth,
-                        height: AppSpacing.cornerLogoHeight,
-                        child: Image.asset(
-                          AppAssets.fruitLensLogo,
-                          fit: BoxFit.contain,
-                        ),
-                      ),
+          child: SizedBox(
+            width: width,
+            child: Stack(
+              children: [
+                Positioned(
+                  top: 0,
+                  left: AppSpacing.cornerLogoLeftInset,
+                  child: SizedBox(
+                    width: AppSpacing.cornerLogoWidth,
+                    height: AppSpacing.cornerLogoHeight,
+                    child: Image.asset(
+                      AppAssets.fruitLensLogo,
+                      fit: BoxFit.contain,
                     ),
-                    Positioned.fill(
-                      top: contentTop,
-                      child: Column(
-                        children: [
-                          ScreenHeader(
-                            subtitle:
-                                'Add an image to identify the fruit\ninstantly',
-                            maxWidth: width,
-                            subtitleWidth: AppSpacing.headerSubtitleWidth,
-                          ),
-                          // المسافة بين الـ subtitle والصندوق (غيّر الرقم زي ما تحب)
-                          SizedBox(
-                            height: hasImage
-                                ? AppSpacing.iconTextGapHeight
-                                : AppSpacing.headerBoxGap,
-                          ),
-                          FruitImagePickerBox(
-                            initialImage: _selectedFruitImage,
-                            width: math.min(
-                              AppSpacing.dashedBoxWidth,
-                              width - AppSpacing.dashedBoxSideInset,
-                            ),
-                            height: AppSpacing.dashedBoxHeight,
-                            borderRadius: AppSpacing.cardRadius,
-                            onImageSelected: (file) {
-                              setState(() {
-                                _selectedFruitImage = file;
-                                _showNotFoundDialog = false;
-                              });
-                            },
-                          ),
-                          if (hasImage) ...[
-                            SizedBox(height: AppSpacing.identifyButtonTopGap),
-                            SizedBox(
-                              width: math.min(
-                                AppSpacing.identifyButtonWidth,
-                                width - AppSpacing.pagePaddingWidth * 2,
-                              ),
-                              height: AppSpacing.identifyButtonHeight,
-                              child: ElevatedButton(
-                                onPressed: _isLoading
-                                    ? null
-                                    : _onIdentifyPressed,
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: AppColors.buttonGreen,
-                                  foregroundColor: AppColors.onPrimary,
-                                  elevation: 0,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(
-                                      AppSpacing.smallButtonRadius,
-                                    ),
-                                  ),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text(
-                                      _isLoading
-                                          ? 'Identifying...'
-                                          : 'Identify Fruit',
-style: AppTextStyles.identifyButton(),
-                                    ),
-                                    SizedBox(width: AppSpacing.identifyButtonIconGap),
-SvgPicture.asset(
-                                      AppIcons.arrowRight,
-                                      width: AppSpacing.identifyArrowWidth,
-                                      height: AppSpacing.identifyArrowHeight,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ],
-                          // الصورة اللي تحت: عرضها ثابت من التصميم،
-                          // وقاعدة تحت بمسافة ثابتة من آخر الشاشة
-                          Expanded(
-                            child: Padding(
-                              padding: EdgeInsets.only(
-                                top: hasImage
-                                    ? AppSpacing.illustrationTopGapWithImage
-                                    : 0,
-                                bottom: AppSpacing.pagePaddingHeight,
-                              ),
-                              child: Align(
-                                alignment: Alignment.bottomCenter,
-                                child: Image.asset(
-                                  AppAssets.addImageFruitArrangement,
-                                  width: AppSpacing.addImageIllustrationWidth,
-                                  fit: BoxFit.contain,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    if (_showNotFoundDialog)
-                      Positioned.fill(
-                        child: ColoredBox(
-                          color: AppColors.dialogScrim,
-                          child: Center(
-                            child: FruitNotFoundDialog(
-                              title: _notFoundTitle,
-                              message: _notFoundMessage,
-                              onOk: () =>
-                                  setState(() => _showNotFoundDialog = false),
-                            ),
-                          ),
-                        ),
-                      ),
-                  ],
+                  ),
                 ),
-              ),
+                Positioned.fill(
+                  top: contentTop,
+                  child: Column(
+                    children: [
+                      ScreenHeader(
+                        subtitle:
+                            'Add an image to identify the fruit\ninstantly',
+                        maxWidth: width,
+                        subtitleWidth: AppSpacing.headerSubtitleWidth,
+                      ),
+                      // المسافة بين الـ subtitle والصندوق (غيّر الرقم زي ما تحب)
+                      SizedBox(
+                        height: hasImage
+                            ? AppSpacing.iconTextGapHeight
+                            : AppSpacing.headerBoxGap,
+                      ),
+                      FruitImagePickerBox(
+                        initialImage: _selectedFruitImage,
+                        width: math.min(
+                          AppSpacing.dashedBoxWidth,
+                          width - AppSpacing.dashedBoxSideInset,
+                        ),
+                        height: AppSpacing.dashedBoxHeight,
+                        borderRadius: AppSpacing.cardRadius,
+                        onImageSelected: (file) {
+                          setState(() {
+                            _selectedFruitImage = file;
+                            _showNotFoundDialog = false;
+                          });
+                        },
+                      ),
+                      if (hasImage) ...[
+                        SizedBox(height: AppSpacing.identifyButtonTopGap),
+                        SizedBox(
+                          width: math.min(
+                            AppSpacing.identifyButtonWidth,
+                            width - AppSpacing.pagePaddingWidth * 2,
+                          ),
+                          height: AppSpacing.identifyButtonHeight,
+                          child: ElevatedButton(
+                            onPressed: _isLoading ? null : _onIdentifyPressed,
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppColors.buttonGreen,
+                              foregroundColor: AppColors.onPrimary,
+                              elevation: 0,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(
+                                  AppSpacing.smallButtonRadius,
+                                ),
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  _isLoading
+                                      ? 'Identifying...'
+                                      : 'Identify Fruit',
+                                  style: AppTextStyles.identifyButton(),
+                                ),
+                                SizedBox(
+                                  width: AppSpacing.identifyButtonIconGap,
+                                ),
+                                SvgPicture.asset(
+                                  AppIcons.arrowRight,
+                                  width: AppSpacing.identifyArrowWidth,
+                                  height: AppSpacing.identifyArrowHeight,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                      // الصورة اللي تحت: عرضها ثابت من التصميم،
+                      // وقاعدة تحت بمسافة ثابتة من آخر الشاشة
+                      Expanded(
+                        child: Padding(
+                          padding: EdgeInsets.only(
+                            top: hasImage
+                                ? AppSpacing.illustrationTopGapWithImage
+                                : 0,
+                            bottom: AppSpacing.pagePaddingHeight,
+                          ),
+                          child: Align(
+                            alignment: Alignment.bottomCenter,
+                            child: Image.asset(
+                              AppAssets.addImageFruitArrangement,
+                              width: AppSpacing.addImageIllustrationWidth,
+                              fit: BoxFit.fitWidth,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                if (_showNotFoundDialog)
+                  Positioned.fill(
+                    child: ColoredBox(
+                      color: AppColors.dialogScrim,
+                      child: Center(
+                        child: FruitNotFoundDialog(
+                          title: _notFoundTitle,
+                          message: _notFoundMessage,
+                          onOk: () =>
+                              setState(() => _showNotFoundDialog = false),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
         ),
       ),
     );
