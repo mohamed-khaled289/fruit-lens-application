@@ -19,7 +19,7 @@ class _SplashScreenState extends State<SplashScreen> {
     title: 'FruitLens',
     accentWord: 'Lens',
     subtitle: 'Smart Fruit Recognition',
-    imageAsset: AppAssets.splashFruitArrangement,
+    imageAsset: AppAssets.splashMixedFruits,
   );
 
   Timer? _timer;
@@ -43,69 +43,57 @@ class _SplashScreenState extends State<SplashScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      body: SafeArea(
-        bottom: false,
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final width = math.min(
-              constraints.maxWidth,
-              AppSpacing.maxContentWidth,
-            );
-            final height = constraints.maxHeight;
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final width = math.min(
+            constraints.maxWidth,
+            AppSpacing.maxContentWidth,
+          );
 
-            return Center(
-              child: SizedBox(
-                width: width,
-                child: Column(
-                  children: [
-                    SizedBox(height: AppSpacing.splashTopGap),
-                    BrandHeader(content: _content, width: width),
-                    SizedBox(height: AppSpacing.splashLoadingGap),
-                    ShaderMask(
-                      blendMode: BlendMode.srcIn,
-                      shaderCallback: (bounds) => const LinearGradient(
-                        colors: [
-                          AppColors.darkGreen,
-                          AppColors.darkGreen,
-                          AppColors.splashFade,
-                          AppColors.splashFade,
-                        ],
-                        stops: [0.0, 0.4, 0.6, 1.0],
-                      ).createShader(bounds),
-                      child: Text('Loading...', style: AppTextStyles.loading()),
+          // المواضع والمقاسات كلها من AppSpacing على إحداثيات
+          // التصميم (393 × 852): الصورة صندوقها بيعدّي آخر
+          // الشاشة من تحت وبيتقص، زي ما هو في Figma بالظبط،
+          // وكلمة Loading قاعدة فوق الصورة على طول.
+          // أي تظبيط بعد كده يتعمل من ملف المسافات بس.
+          return Center(
+            child: SizedBox(
+              width: width,
+              height: constraints.maxHeight,
+              child: Stack(
+                clipBehavior: Clip.hardEdge,
+                children: [
+                  Positioned(
+                    top: AppSpacing.splashImageTop,
+                    left: AppSpacing.splashImageLeft,
+                    width: AppSpacing.splashImageWidth,
+                    height: AppSpacing.splashImageHeight,
+                    child: Image.asset(
+                      _content.imageAsset,
+                      fit: BoxFit.cover,
                     ),
-                    const Spacer(),
-                    // Trim extra white margin in the 1024x1024 image without cropping fruits.
-                    ConstrainedBox(
-                      constraints: BoxConstraints(maxHeight: height * 0.30),
-                      child: FittedBox(
-                        fit: BoxFit.contain,
-                        alignment: Alignment.bottomCenter,
-                        child: ClipRect(
-                          child: Align(
-                            alignment: const Alignment(0, 0.05),
-                            heightFactor: 0.56,
-                            child: SizedBox(
-                              width: width,
-                              height: width,
-                              child: Padding(
-                                padding: EdgeInsets.only(bottom: AppSpacing.splashImageBottomPadding),
-                                child: Image.asset(
-                                  _content.imageAsset,
-                                  fit: BoxFit.contain,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
+                  ),
+                  Column(
+                    children: [
+                      SizedBox(height: AppSpacing.splashTopGap),
+                      BrandHeader(content: _content, width: width),
+                    ],
+                  ),
+                  Positioned(
+                    top: AppSpacing.splashLoadingTop,
+                    left: AppSpacing.splashLoadingLeft,
+                    width: AppSpacing.splashLoadingWidth,
+                    height: AppSpacing.splashLoadingHeight,
+                    child: Text(
+                      'Loading...',
+                      style: AppTextStyles.loading(),
+                      textAlign: TextAlign.center,
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            );
-          },
-        ),
+            ),
+          );
+        },
       ),
     );
   }
