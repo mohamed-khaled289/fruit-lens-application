@@ -98,6 +98,7 @@ class _AddImageScreenState extends State<AddImageScreen> {
                         height: AppSpacing.cornerLogoHeight,
                         child: Image.asset(
                           AppAssets.fruitLensLogo,
+                          filterQuality: FilterQuality.high,
                           fit: BoxFit.contain,
                         ),
                       ),
