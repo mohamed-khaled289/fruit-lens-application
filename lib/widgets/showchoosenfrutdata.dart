@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/core/core.dart';
 import 'package:flutter_application_1/models/fruitmodels.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 // وصف الصف الثابت: أيقونة + عنوان + إزاي أجيب القيمة من الـ Model
@@ -32,10 +31,13 @@ class FruitInfoCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: AppSpacing.cardPadding.w, vertical: 8.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacing.cardPadding,
+        vertical: AppSpacing.resultCardVerticalPadding,
+      ),
       decoration: BoxDecoration(
         color: AppColors.resultCardBackground,
-        borderRadius: BorderRadius.circular(AppSpacing.cardRadius.r),
+        borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
       ),
       child: ListView.builder(
         shrinkWrap: true,
@@ -45,11 +47,15 @@ class FruitInfoCard extends StatelessWidget {
         itemBuilder: (context, index) {
           final row = _rows[index];
 return SizedBox(
-            height: AppSpacing.resultRowHeight.h,
+            height: AppSpacing.resultRowHeight,
             child: Row(
               children: [
-                SvgPicture.asset(row.icon, width: AppSpacing.resultIconSize.w, height: AppSpacing.resultIconSize.h),
-                SizedBox(width: AppSpacing.iconTextGap.w),
+                SvgPicture.asset(
+                  row.icon,
+                  width: AppSpacing.resultIconWidth,
+                  height: AppSpacing.resultIconHeight,
+                ),
+                SizedBox(width: AppSpacing.iconTextGapWidth),
                 Expanded(
                   flex: 5,
                   child: Text(
@@ -61,7 +67,7 @@ style: AppTextStyles.resultLabel(),
                   flex: 6,
                   child: Text(
                     row.read(result),
-style: AppTextStyles.resultLabel().copyWith(color: AppColors.subtitleDark),
+style: AppTextStyles.resultValue(),
                   ),
                 ),
               ],
