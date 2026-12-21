@@ -50,7 +50,7 @@ padding: EdgeInsets.only(top: 12.h),
                                 height: AppSpacing.welcomeBasketHeight.h,
                                 child: Image.asset(
                                   AppAssets.welcomeFruitBasket,
-                                  fit: BoxFit.cover,
+                                  fit: BoxFit.contain,
                                 ),
                               ),
                             ),

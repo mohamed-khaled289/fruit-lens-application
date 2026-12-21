@@ -166,18 +166,20 @@ SvgPicture.asset(AppIcons.arrowRight, width: 18.w, height: 18.h),
                                 ),
                               ),
                             ],
-                            // الصورة اللي تحت: بتاخد المساحة الباقية وبتظهر كاملة
+                            // الصورة اللي تحت: عرضها ثابت من التصميم،
+                            // وقاعدة تحت بمسافة ثابتة من آخر الشاشة
                             Expanded(
                               child: Padding(
                                 padding: EdgeInsets.only(
                                   top: (hasImage ? 8 : 0).h,
-                                  bottom: 8.h,
+                                  bottom: AppSpacing.pagePadding.h,
                                 ),
-                                child: SizedBox.expand(
+                                child: Align(
+                                  alignment: Alignment.bottomCenter,
                                   child: Image.asset(
                                     AppAssets.addImageFruitArrangement,
+                                    width: AppSpacing.addImageIllustrationWidth.w,
                                     fit: BoxFit.contain,
-                                    alignment: Alignment.bottomCenter,
                                   ),
                                 ),
                               ),
