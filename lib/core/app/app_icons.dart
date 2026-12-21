@@ -8,10 +8,13 @@
 ///
 /// الاستخدام بحزمة flutter_svg:
 ///
-/// SvgPicture.asset(AppIcons.arrowRight, width: 20.w)
+/// SvgPicture.asset(AppIcons.arrowRight,
+///     width: AppSpacing.buttonArrowWidth)
 ///
 /// المسارات نفسها موجودة في app_assets.dart، والملف ده
 /// بيجمع أسماء الأيقونات بس عشان الشاشات تقرأ أسهل.
+import 'package:flutter/material.dart';
+
 abstract final class AppIcons {
   /// سهم زر Get started وبطاقات اختيار مصدر الصورة.
   static const arrowRight = 'assets/icons/arrow_right_icon.svg';
@@ -48,4 +51,10 @@ abstract final class AppIcons {
 
   /// أيقونة صف التخزين في شاشة النتيجة.
   static const storage = 'assets/icons/storage_icon.svg';
+
+  // أيقونات جاهزة من مكتبة فلاتر نفسها.
+  static const checked = Icons.check_box;
+  static const brokenImage = Icons.image_not_supported;
+  static const delete = Icons.delete_outline;
+  static const edit = Icons.edit;
 }

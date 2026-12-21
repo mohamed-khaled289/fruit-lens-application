@@ -1,70 +1,195 @@
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 /// المقاسات والمسافات والزوايا من التصميم.
-/// كل القيم على مقاس شاشة التصميم 393 × 852،
-/// وعند الاستخدام حط .w بعد العرض و.h بعد الارتفاع
-/// و.r بعد نصف قطر الزوايا، بحزمة flutter_screenutil.
+///
+/// كل قيمة هنا جاهزة للاستخدام على طول: التظبيط على مقاس
+/// الجهاز بيحصل جوه الملف ده مرة واحدة بحزمة
+/// flutter_screenutil، والشاشات بتستخدم الاسم بس من غير
+/// أي علامة بعده. القيم مكتوبة على مقاس شاشة التصميم
+/// 393 × 852، وبتطلع بنفس الرقم على الشاشة دي بالظبط.
 abstract final class AppSpacing {
   static const designWidth = 393.0;
   static const designHeight = 852.0;
 
-  static const pagePadding = 24.0;
-  static const cardPadding = 16.0;
-  static const iconTextGap = 14.0;
+  /// أقصى عرض للمحتوى على الشاشات العريضة.
+  /// ده سقف ثابت مش مقاس تصميم، فمش بيتصغّر ولا بيكبر
+  /// مع الجهاز، وعشان كده ثابت مش متغير.
+  static const maxContentWidth = 520.0;
 
-  static const buttonRadius = 16.0;
-  static const cardRadius = 20.0;
-  static const dialogRadius = 28.0;
-  static const pillRadius = 21.0;
+  // حشوة الصفحة من الناحيتين ومن تحت.
+  static double get pagePaddingWidth => 24.w;
+  static double get pagePaddingHeight => 24.h;
 
-  static const primaryButtonHeight = 56.0;
-  static const addImageButtonHeight = 58.8;
-  static const classifyButtonHeight = 50.0;
-  static const dialogButtonHeight = 42.0;
+  /// الحشوة الأفقية جوه الكروت.
+  static double get cardPadding => 16.w;
 
-  static const sourceCardHeight = 70.0;
-  static const sourceIconSize = 42.0;
-  static const resultRowHeight = 50.0;
-  static const resultIconSize = 24.0;
+  // المسافة بين الأيقونة والنص اللي جنبها.
+  static double get iconTextGapWidth => 14.w;
+  static double get iconTextGapHeight => 14.h;
 
-  static const dashedBoxWidth = 310.0;
-  static const dashedBoxHeight = 189.0;
-  static const dashedBorderWidth = 1.5;
+  // زوايا العناصر.
+  static double get buttonRadius => 16.r;
+  static double get smallButtonRadius => 12.r;
+  static double get cardRadius => 20.r;
+  static double get dialogRadius => 28.r;
+  static double get pillRadius => 21.r;
+  static double get sheetRadius => 24.r;
+
+  // ارتفاعات الأزرار.
+  static double get primaryButtonHeight => 56.h;
+  static double get addImageButtonHeight => 58.8.h;
+  static double get classifyButtonHeight => 50.h;
+  static double get dialogButtonHeight => 42.h;
+  static double get identifyButtonHeight => 48.h;
+
+  static double get sourceCardHeight => 70.h;
+  static double get resultRowHeight => 50.h;
+
+  // صندوق إضافة صورة المتقطع.
+  static double get dashedBoxWidth => 310.w;
+  static double get dashedBoxHeight => 189.h;
+  static double get dashedBorderWidth => 1.5.r;
+
+  /// المسافة اللي بتتشال من عرض الشاشة عشان الصندوق
+  /// ما يلزقش في الحواف على الشاشات الضيقة.
+  static double get dashedBoxSideInset => 36.w;
 
   // صندوق الشعار في Figma مقاسه 176 وفيه مساحة فارغة حوالين التفاحة.
   // ده مش عرض الشعار اللي بيبان، فمتستخدموش كعرض في الشاشة.
-  static const logoImageBoxSize = 176.0;
+  static double get logoImageBoxWidth => 176.w;
+  static double get logoImageBoxHeight => 176.h;
 
   /// عرض الشعار اللي بيبان فعليًا، كما اتظبط في المشروع.
-  static const visibleLogoWidth = 112.0;
+  static double get visibleLogoWidth => 112.w;
 
+  // الشعار الصغير في ركن شاشة إضافة صورة.
+  static double get cornerLogoWidth => 100.w;
+  static double get cornerLogoHeight => 100.h;
+  static double get cornerLogoLeftInset => 8.w;
 
-  // العرض اللي السلة بتظهر بيه فعليًا في الشاشة (أصغر من صندوق
-  // التصميم، زي ما كانت قبل قصّ الفراغ الشفاف من الصورة).
-  static const welcomeBasketDisplayWidth = 305.0;
-  static const welcomeBasketDisplayHeight = 239.0;
+  // العرض اللي السلة بتظهر بيه فعليًا في شاشة البدء
+  // (أصغر من صندوق التصميم، زي ما كانت قبل قصّ
+  // الفراغ الشفاف من الصورة).
+  static double get welcomeBasketDisplayWidth => 305.w;
+  static double get welcomeBasketDisplayHeight => 239.h;
 
-  // مقاسات متكررة في الشاشات، بأسماء معبّرة عن مكانها.
-  static const maxContentWidth = 520.0;
-  static const smallButtonRadius = 12.0;
-  static const sheetRadius = 24.0;
-  static const sheetPadding = 20.0;
-  static const cornerLogoSize = 100.0;
-  static const headerSubtitleWidth = 360.0;
-  static const defaultHeaderSubtitleWidth = 260.0;
-  static const getStartedSubtitleWidth = 250.0;
-  static const getStartedButtonWidth = 263.0;
+  // عروض النص الفرعي تحت العنوان الرئيسي.
+  static double get headerSubtitleWidth => 360.w;
+  static double get defaultHeaderSubtitleWidth => 260.w;
+  static double get getStartedSubtitleWidth => 250.w;
+
+  /// المسافة اللي بتتشال من أقصى عرض عشان النص الفرعي
+  /// ما يلزقش في الحواف.
+  static double get headerSubtitleSideInset => 16.w;
+  static double get headerTitleSubtitleGap => 10.h;
+
+  static double get getStartedButtonWidth => 263.w;
+  static double get identifyButtonWidth => 248.w;
+
   // صورة الفاكهة تحت صندوق إضافة صورة: عرضها عرض الشاشة
   // ناقص حشوة الصفحة من الناحيتين (393 - 24 - 24)،
-  // وبتقعد تحت بمسافة pagePadding من آخر الشاشة.
-  static const addImageIllustrationWidth = 345.0;
-  static const identifyButtonWidth = 248.0;
-  static const identifyButtonHeight = 48.0;
-  static const resultImageHeight = 170.0;
-  static const topBarIconSize = 30.0;
-  static const placeholderIconSize = 46.0;
-  static const sourceLeadingIconSize = 24.0;
-  static const dialogWidth = 330.0;
-  static const dialogMinHeight = 310.0;
-  static const dialogButtonWidth = 299.0;
-  static const splashTopGap = 100.0;
-  static const splashLoadingGap = 120.0;
+  // وبتقعد تحت بمسافة pagePaddingHeight من آخر الشاشة.
+  static double get addImageIllustrationWidth => 345.w;
+
+  static double get resultImageHeight => 170.h;
+
+  // مقاسات الأيقونات، عرض وارتفاع لوحدهم عشان كل واحد
+  // يتصغّر بنسبة اتجاهه.
+  static double get topBarIconWidth => 30.w;
+  static double get topBarIconHeight => 30.h;
+  static double get placeholderIconWidth => 46.w;
+  static double get placeholderIconHeight => 46.h;
+  static double get sourceLeadingIconWidth => 24.w;
+  static double get sourceLeadingIconHeight => 24.h;
+  static double get sourceIconWidth => 42.w;
+  static double get sourceIconHeight => 42.h;
+  static double get resultIconWidth => 24.w;
+  static double get resultIconHeight => 24.h;
+
+  /// أيقونة حذف الصورة في قائمة اختيار المصدر.
+  static double get deleteIconSize => 42.r;
+
+  // نافذة الفاكهة غير المدعومة.
+  static double get dialogWidth => 330.w;
+  static double get dialogMinHeight => 310.h;
+  static double get dialogButtonWidth => 299.w;
+  static double get dialogPaddingWidth => 20.w;
+  static double get dialogTopPadding => 22.h;
+  static double get dialogBottomPadding => 20.h;
+  static double get dialogImageHeight => 120.h;
+  static double get dialogWarningImageWidth => 255.w;
+  static double get dialogWarningImageHeight => 150.h;
+  static double get dialogMessageTopGap => 8.h;
+  static double get dialogButtonTopGap => 22.h;
+
+  /// ضبابية ظل النافذة، قيمة ثابتة مش مقاس تصميم.
+  static const dialogShadowBlur = 23.0;
+
+  // قائمة اختيار مصدر الصورة من تحت.
+  static double get sheetPaddingWidth => 20.w;
+  static double get sheetPaddingHeight => 20.h;
+  static double get sheetTopPadding => 18.h;
+  static double get sourceCardMaxWidth => 350.w;
+  static double get sourceCardBorderWidth => 1.r;
+  static double get sourceCardVerticalPadding => 12.h;
+  static double get sourceTextGap => 2.h;
+  static double get sourceTrailingGap => 8.w;
+  static double get sourceArrowWidth => 30.w;
+  static double get sourceArrowHeight => 30.h;
+
+  // شاشة البداية.
+  static double get splashTopGap => 100.h;
+  static double get splashLoadingGap => 120.h;
+  static double get brandLogoTitleGap => 12.h;
+  static double get brandTitleSubtitleGap => 8.h;
+
+  /// الحشوة تحت صورة شاشة البداية، قيمة ثابتة
+  /// كانت مكتوبة من غير تظبيط واتسابت زي ما هي.
+  static const splashImageBottomPadding = 90.0;
+
+  // شاشة البدء.
+  static double get getStartedTopGap => 58.h;
+  static double get getStartedBasketTopGap => 28.h;
+  static double get getStartedBasketTopPadding => 12.h;
+  static double get getStartedButtonBottomPadding => 42.h;
+  static double get buttonIconGap => 18.w;
+  static double get buttonArrowWidth => 22.w;
+  static double get buttonArrowHeight => 22.h;
+
+  // شاشة إضافة صورة.
+  static double get headerBoxGap => 28.h;
+  static double get identifyButtonTopGap => 10.h;
+  static double get identifyButtonIconGap => 10.w;
+  static double get identifyArrowWidth => 18.w;
+  static double get identifyArrowHeight => 18.h;
+  static double get illustrationTopGapWithImage => 8.h;
+
+  // صندوق اختيار الصورة من جوه.
+  static double get loadingIndicatorWidth => 28.w;
+  static double get loadingIndicatorHeight => 28.h;
+  static double get loadingStrokeWidth => 2.6.r;
+  static double get pickerEmptyVerticalPadding => 12.h;
+  static double get placeholderButtonGap => 20.h;
+  static double get addImageButtonHorizontalPadding => 50.w;
+  static double get addImageButtonVerticalPadding => 12.h;
+  static double get editButtonTopInset => 8.h;
+  static double get editButtonRightInset => 8.w;
+  static double get editButtonRadius => 18.r;
+  static double get editIconSize => 18.r;
+
+  /// حدود اختيار الصورة من الجهاز، قيم ثابتة
+  /// بتتبعت لمكتبة اختيار الصور زي ما هي.
+  static const pickedImageMaxWidth = 1600.0;
+  static const pickedImageQuality = 85;
+
+  // شاشة النتيجة.
+  static double get resultTopPadding => 4.h;
+  static double get brokenImageIconSize => 60.r;
+  static double get resultNameTopGap => 6.h;
+  static double get confidenceTopGap => 10.h;
+  static double get confidenceVerticalPadding => 7.h;
+  static double get confidenceIconSize => 18.r;
+  static double get confidenceIconGap => 4.w;
+  static double get resultCardTopGap => 22.h;
+  static double get resultCardVerticalPadding => 8.h;
 }
