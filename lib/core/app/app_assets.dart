@@ -10,6 +10,10 @@ abstract final class AppAssets {
   // الصور الواقعية
   static const splashFruitArrangement =
       'assets/images/splash_fruit_arrangement.png';
+
+  /// صورة الفاكهة المشكّلة لشاشة البداية، مأخوذة من التصميم
+  /// نفسه بجودتها الأصلية.
+  static const splashMixedFruits = 'assets/images/splash_mixed_fruits.png';
   static const welcomeFruitBasket = 'assets/images/welcome_fruit_basket.png';
   static const addImageFruitArrangement =
       'assets/images/add_image_fruit_arrangement.png';
