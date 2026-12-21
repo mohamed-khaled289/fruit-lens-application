@@ -3,20 +3,23 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/core/core.dart';
 import 'package:flutter_application_1/models/brand_screen_content.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class BrandHeader extends StatelessWidget {
   const BrandHeader({
     required this.content,
     required this.width,
+    this.titleLeaf,
     super.key,
   });
 
   final BrandScreenmodel content;
   final double width;
+  final Widget? titleLeaf;
 
   @override
   Widget build(BuildContext context) {
-final titleStyle = AppTextStyles.splashTitle();
+    final titleStyle = AppTextStyles.splashTitle();
     final accent = content.accentWord;
     var accentStart = -1;
     if (accent != null && accent.isNotEmpty) {
@@ -33,32 +36,46 @@ final titleStyle = AppTextStyles.splashTitle();
             width: math.min(width, AppSpacing.logoImageBoxWidth),
           ),
           SizedBox(height: AppSpacing.brandLogoTitleGap),
-          if (accent == null || accentStart < 0)
-            Text(content.title, style: titleStyle, textAlign: TextAlign.center)
-          else
-            Text.rich(
-              TextSpan(
-                style: titleStyle,
-                children: [
-                  TextSpan(text: content.title.substring(0, accentStart)),
+          Stack(
+            clipBehavior: Clip.none,
+            children: [
+              if (accent == null || accentStart < 0)
+                Text(
+                  content.title,
+                  style: titleStyle,
+                  textAlign: TextAlign.center,
+                )
+              else
+                Text.rich(
                   TextSpan(
-                    text: accent,
-                    style: AppTextStyles.accentWord(),
+                    style: titleStyle,
+                    children: [
+                      TextSpan(text: content.title.substring(0, accentStart)),
+                      TextSpan(text: accent, style: AppTextStyles.accentWord()),
+                      TextSpan(
+                        text: content.title.substring(
+                          accentStart + accent.length,
+                        ),
+                      ),
+                    ],
                   ),
-                  TextSpan(
-                    text: content.title.substring(accentStart + accent.length),
-                  ),
-                ],
-              ),
-              textAlign: TextAlign.center,
-            ),
+                  textAlign: TextAlign.center,
+                ),
+              if (titleLeaf != null)
+                Positioned(
+                  right: -28.r, // قرّب من الصفر = الورقة تقرب من الكلمة
+                  top: -6.r,
+                  child: titleLeaf!,
+                ),
+            ],
+          ),
           SizedBox(height: AppSpacing.brandTitleSubtitleGap),
           SizedBox(
             width: width,
             child: Text(
               content.subtitle,
               textAlign: TextAlign.center,
-style: AppTextStyles.splashSubtitle(),
+              style: AppTextStyles.splashSubtitle(),
             ),
           ),
         ],

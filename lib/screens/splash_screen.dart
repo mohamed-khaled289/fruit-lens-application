@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_1/core/core.dart';
 import 'package:flutter_application_1/models/brand_screen_content.dart';
 import 'package:flutter_application_1/widgets/brand_header.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -79,23 +80,20 @@ class _SplashScreenState extends State<SplashScreen> {
                   Column(
                     children: [
                       SizedBox(height: AppSpacing.splashTopGap),
-                      BrandHeader(content: _content, width: width),
+                      BrandHeader(
+                        content: _content,
+                        width: width,
+                        titleLeaf: Transform.rotate(
+                          angle: AppSpacing.splashLeafRotation,
+                          child: SvgPicture.asset(
+                            AppIcons.splashTitleLeaf,
+                            width: AppSpacing.splashLeafWidth,
+                            height: AppSpacing.splashLeafWidth * 30.61 / 34.34,
+                          ),
+                        ),
+                      ),
                     ],
                   ),
-                  Positioned(
-                    top: AppSpacing.splashLeafTop,
-                    left: AppSpacing.splashLeafLeft,
-                    width: AppSpacing.splashLeafWidth,
-                    height: AppSpacing.splashLeafHeight,
-                    child: Transform.rotate(
-                      angle: AppSpacing.splashLeafRotation,
-                      child: SvgPicture.asset(
-                        AppIcons.splashTitleLeaf,
-                        fit: BoxFit.contain,
-                      ),
-                    ),
-                  ),
-
                   Positioned(
                     top: AppSpacing.splashLoadingTop,
                     left: AppSpacing.splashLoadingLeft,
