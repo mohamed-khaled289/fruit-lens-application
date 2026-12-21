@@ -146,7 +146,7 @@ abstract final class AppTextStyles {
       fontWeight: FontWeight.w400,
       height: 1,
       letterSpacing: (-22 * 0.04).sp,
-      color: AppColors.loadingGreen,
+      color: Colors.white,
     );
   }
 

@@ -13,6 +13,8 @@
 ///
 /// المسارات نفسها موجودة في app_assets.dart، والملف ده
 /// بيجمع أسماء الأيقونات بس عشان الشاشات تقرأ أسهل.
+library;
+
 import 'package:flutter/material.dart';
 
 abstract final class AppIcons {
@@ -26,7 +28,7 @@ abstract final class AppIcons {
   static const reclassify = 'assets/icons/reclassify_icon.svg';
 
   /// أيقونة الصندوق المتقطع في شاشة إضافة صورة.
-  static const imagePlaceholder = 'assets/icons/image_placeholder_icon.svg';
+  static const imagePlaceholder = 'assets/icons/gallaryicon.png';
 
   /// أيقونة الكاميرا في بطاقة اختيار مصدر الصورة.
   static const camera = 'assets/icons/camera_icon.svg';

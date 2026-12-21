@@ -1,5 +1,4 @@
 import 'dart:math' as math;
-import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -33,6 +32,7 @@ class FruitImagePickerBox extends StatefulWidget {
 
   final ValueChanged<XFile?> onImageSelected;
   final XFile? initialImage;
+
   /// مقاسات الصندوق جاهزة بالتظبيط من AppSpacing،
   /// ولو ما اتبعتتش بتتاخد القيم الافتراضية من الكور.
   final double? width;
@@ -183,7 +183,7 @@ class _FruitImagePickerBoxState extends State<FruitImagePickerBox> {
       } else {
         options.add(
           SourceCardModel(
-leading: Icon(
+            leading: Icon(
               size: AppSpacing.deleteIconSize,
               AppIcons.delete,
               color: AppColors.error,
@@ -213,8 +213,10 @@ leading: Icon(
           maxWidth = constraints.maxWidth;
         }
 
-        final boxWidth =
-            math.min(widget.width ?? AppSpacing.dashedBoxWidth, maxWidth);
+        final boxWidth = math.min(
+          widget.width ?? AppSpacing.dashedBoxWidth,
+          maxWidth,
+        );
 
         VoidCallback? onBoxTap;
         if (!_isLoading) {
@@ -279,10 +281,10 @@ leading: Icon(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          SvgPicture.asset(
+          Image.asset(
             AppIcons.imagePlaceholder,
-            width: AppSpacing.placeholderIconWidth.clamp(32.0, 54.0),
-            height: AppSpacing.placeholderIconHeight.clamp(32.0, 54.0),
+            width: 42.r,
+            height: 42.r,
             fit: BoxFit.contain,
           ),
           SizedBox(height: AppSpacing.placeholderButtonGap),
@@ -297,7 +299,7 @@ leading: Icon(
             ),
             child: Text(
               widget.buttonText,
-style: AppTextStyles.addImageButton(),
+              style: AppTextStyles.addImageButton(),
             ),
           ),
         ],

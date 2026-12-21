@@ -97,8 +97,8 @@ abstract final class AppSpacing {
   // يتصغّر بنسبة اتجاهه.
   static double get topBarIconWidth => 30.w;
   static double get topBarIconHeight => 30.h;
-  static double get placeholderIconWidth => 46.w;
-  static double get placeholderIconHeight => 46.h;
+  static double get placeholderIconWidth => 50.w;
+  static double get placeholderIconHeight => 55.h;
   static double get sourceLeadingIconWidth => 24.w;
   static double get sourceLeadingIconHeight => 24.h;
   static double get sourceIconWidth => 42.w;

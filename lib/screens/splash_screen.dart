@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_1/core/core.dart';
 import 'package:flutter_application_1/models/brand_screen_content.dart';
 import 'package:flutter_application_1/widgets/brand_header.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -67,9 +68,12 @@ class _SplashScreenState extends State<SplashScreen> {
                     left: AppSpacing.splashImageLeft,
                     width: AppSpacing.splashImageWidth,
                     height: AppSpacing.splashImageHeight,
-                    child: Image.asset(
-                      _content.imageAsset,
-                      fit: BoxFit.cover,
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 80),
+                      child: Image.asset(
+                        _content.imageAsset,
+                        fit: BoxFit.fitWidth,
+                      ),
                     ),
                   ),
                   Column(
@@ -83,10 +87,18 @@ class _SplashScreenState extends State<SplashScreen> {
                     left: AppSpacing.splashLoadingLeft,
                     width: AppSpacing.splashLoadingWidth,
                     height: AppSpacing.splashLoadingHeight,
-                    child: Text(
-                      'Loading...',
-                      style: AppTextStyles.loading(),
-                      textAlign: TextAlign.center,
+                    child: Center(
+                      child: ShaderMask(
+                        blendMode: BlendMode.srcIn,
+                        shaderCallback: (bounds) => const LinearGradient(
+                          colors: [AppColors.darkGreen, AppColors.splashFade],
+                          stops: [0.4, 1],
+                        ).createShader(bounds),
+                        child: Text(
+                          'Loading...',
+                          style: AppTextStyles.loading(),
+                        ),
+                      ),
                     ),
                   ),
                 ],
