@@ -135,22 +135,38 @@ class _AddImageScreenState extends State<AddImageScreen> {
                           isLoading: _isLoading,
                           onPressed: _onIdentifyPressed,
                         ),
-                      // الصورة اللي تحت: عرضها ثابت من التصميم،
-                      // وقاعدة تحت بمسافة ثابتة من آخر الشاشة
+                      // الصورة اللي تحت: كبيرة زي التصميم
+                      // ونسبتها ثابتة، وتصغّر على قد المساحة
+                      // اللي فاضلة بس على الشاشات القصيرة،
+                      // فتفضل قاعدة تحت من غير ما تزحف على
+                      // الصندوق أو الزرار اللي فوقها.
                       Expanded(
-                        child: OverflowBox(
-                          alignment: Alignment.bottomCenter,
-                          minHeight: 0,
-                          maxHeight: width * 1288 / 1560,
-                          child: Transform.translate(
-                            offset: Offset(0, 20.h),
-                            child: Image.asset(
-                              AppAssets.addImageFruitArrangement,
-                              width: width,
-                              height: width * 1288 / 1560,
-                              fit: BoxFit.cover,
-                            ),
-                          ),
+                        child: LayoutBuilder(
+                          builder: (context, constraints) {
+                            final imageWidth = math.min(
+                              width,
+                              (constraints.maxHeight +
+                                      AppSpacing.addImageFruitBottomOffset) /
+                                  AppSpacing.addImageFruitAspectRatio,
+                            );
+                            return Align(
+                              alignment: Alignment.bottomCenter,
+                              child: Transform.translate(
+                                offset: Offset(
+                                  0,
+                                  AppSpacing.addImageFruitBottomOffset,
+                                ),
+                                child: Image.asset(
+                                  AppAssets.addImageFruitArrangement,
+                                  width: imageWidth,
+                                  height:
+                                      imageWidth *
+                                      AppSpacing.addImageFruitAspectRatio,
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                            );
+                          },
                         ),
                       ),
                     ],
