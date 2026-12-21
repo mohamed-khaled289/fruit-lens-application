@@ -1,10 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/core/app/app_assets.dart';
-import 'package:flutter_application_1/core/app/app_colors.dart';
-import 'package:flutter_application_1/core/app/app_fonts.dart';
-import 'package:flutter_application_1/core/app/app_routes.dart';
+import 'package:flutter_application_1/core/core.dart';
 import 'package:flutter_application_1/models/fruitmodels.dart';
 import 'package:flutter_application_1/sevices/api.dart';
 import 'package:flutter_application_1/widgets/FruitNotFoundDialog.dart';
@@ -80,15 +77,15 @@ class _AddImageScreenState extends State<AddImageScreen> {
     return MediaQuery(
       data: MediaQuery.of(context).copyWith(textScaler: TextScaler.noScaling),
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.white,
         body: SafeArea(
           bottom: false,
           child: LayoutBuilder(
             builder: (context, constraints) {
-              final width = math.min(constraints.maxWidth, 520.0);
+              final width = math.min(constraints.maxWidth, AppSpacing.maxContentWidth);
 
               // ثابت دايماً، فالهيدر مايتحركش لما الصورة تتختار
-              final contentTop = 100.h;
+              final contentTop = AppSpacing.cornerLogoSize.h;
 
               return Center(
                 child: SizedBox(
@@ -99,8 +96,8 @@ class _AddImageScreenState extends State<AddImageScreen> {
                         top: 0,
                         left: 8.w,
                         child: SizedBox(
-                          width: 100.w,
-                          height: 100.h,
+                          width: AppSpacing.cornerLogoSize.w,
+                          height: AppSpacing.cornerLogoSize.h,
                           child: SvgPicture.asset(
                             AppAssets.fruitLensLogo,
                             fit: BoxFit.contain,
@@ -115,15 +112,15 @@ class _AddImageScreenState extends State<AddImageScreen> {
                               subtitle:
                                   'Add an image to identify the fruit\ninstantly',
                               maxWidth: width,
-                              subtitleWidth: 360,
+                              subtitleWidth: AppSpacing.headerSubtitleWidth,
                             ),
                             // المسافة بين الـ subtitle والصندوق (غيّر الرقم زي ما تحب)
-                            SizedBox(height: (hasImage ? 14 : 28).h),
+                            SizedBox(height: (hasImage ? AppSpacing.iconTextGap : 28).h),
                             FruitImagePickerBox(
                               initialImage: _selectedFruitImage,
-                              width: math.min(320.w, width - 36.w),
-                              height: 195.h,
-                              borderRadius: 16.r,
+                              width: math.min(AppSpacing.dashedBoxWidth.w, width - 36.w),
+                              height: AppSpacing.dashedBoxHeight.h,
+                              borderRadius: AppSpacing.cardRadius.r,
                               onImageSelected: (file) {
                                 setState(() {
                                   _selectedFruitImage = file;
@@ -135,21 +132,21 @@ class _AddImageScreenState extends State<AddImageScreen> {
                               SizedBox(height: 10.h),
                               SizedBox(
                                 width: math.min(
-                                  248.w,
+                                  AppSpacing.identifyButtonWidth.w,
                                   width - 48.w,
                                 ),
-                                height: 48.h,
+                                height: AppSpacing.identifyButtonHeight.h,
                                 child: ElevatedButton(
                                   onPressed: _isLoading
                                       ? null
                                       : _onIdentifyPressed,
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: AppColors.buttonGreen,
-                                    foregroundColor: Colors.white,
+                                    foregroundColor: AppColors.onPrimary,
                                     elevation: 0,
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(
-                                        12.r,
+                                        AppSpacing.smallButtonRadius.r,
                                       ),
                                     ),
                                   ),
@@ -160,17 +157,10 @@ class _AddImageScreenState extends State<AddImageScreen> {
                                         _isLoading
                                             ? 'Identifying...'
                                             : 'Identify Fruit',
-                                        style: TextStyle(
-                                          fontFamily: AppFonts.primary,
-                                          fontSize: 16.sp,
-                                          fontWeight: FontWeight.w600,
-                                        ),
+style: AppTextStyles.button().copyWith(fontSize: 16.sp),
                                       ),
                                       SizedBox(width: 10.w),
-                                      Icon(
-                                        Icons.arrow_forward,
-                                        size: 18.r,
-                                      ),
+SvgPicture.asset(AppIcons.arrowRight, width: 18.w, height: 18.h),
                                     ],
                                   ),
                                 ),
@@ -198,7 +188,7 @@ class _AddImageScreenState extends State<AddImageScreen> {
                       if (_showNotFoundDialog)
                         Positioned.fill(
                           child: ColoredBox(
-                            color: Colors.black.withValues(alpha: 0.35),
+                            color: AppColors.dialogScrim,
                             child: Center(
                               child: FruitNotFoundDialog(
                                 title: _notFoundTitle,

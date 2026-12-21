@@ -2,11 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/core/app/app_assets.dart';
-import 'package:flutter_application_1/core/app/app_colors.dart';
-import 'package:flutter_application_1/core/app/app_durations.dart';
-import 'package:flutter_application_1/core/app/app_fonts.dart';
-import 'package:flutter_application_1/core/app/app_routes.dart';
+import 'package:flutter_application_1/core/core.dart';
 import 'package:flutter_application_1/models/brand_screen_content.dart';
 import 'package:flutter_application_1/widgets/brand_header.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -49,12 +45,12 @@ class _SplashScreenState extends State<SplashScreen> {
     return MediaQuery(
       data: MediaQuery.of(context).copyWith(textScaler: TextScaler.noScaling),
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.white,
         body: SafeArea(
           bottom: false,
           child: LayoutBuilder(
             builder: (context, constraints) {
-              final width = math.min(constraints.maxWidth, 520.0);
+              final width = math.min(constraints.maxWidth, AppSpacing.maxContentWidth);
               final height = constraints.maxHeight;
 
               return Center(
@@ -62,9 +58,9 @@ class _SplashScreenState extends State<SplashScreen> {
                   width: width,
                   child: Column(
                     children: [
-                      SizedBox(height: 100.h),
+                      SizedBox(height: AppSpacing.splashTopGap.h),
                       BrandHeader(content: _content, width: width),
-                      SizedBox(height: 120.h),
+                      SizedBox(height: AppSpacing.splashLoadingGap.h),
                       ShaderMask(
                         blendMode: BlendMode.srcIn,
                         shaderCallback: (bounds) => const LinearGradient(
@@ -78,12 +74,7 @@ class _SplashScreenState extends State<SplashScreen> {
                         ).createShader(bounds),
                         child: Text(
                           'Loading...',
-                          style: TextStyle(
-                            fontFamily: AppFonts.display,
-                            fontSize: 20.sp,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white,
-                          ),
+style: AppTextStyles.loading(),
                         ),
                       ),
                       const Spacer(),

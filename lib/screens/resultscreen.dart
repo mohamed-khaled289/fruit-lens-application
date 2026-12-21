@@ -1,10 +1,12 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/core/core.dart';
 import 'package:flutter_application_1/models/fruitmodels.dart';
 import 'package:flutter_application_1/widgets/ResultAppBar.dart';
 import 'package:flutter_application_1/widgets/showchoosenfrutdata.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class ResultScreen extends StatelessWidget {
   const ResultScreen({
@@ -16,35 +18,33 @@ class ResultScreen extends StatelessWidget {
   final FruitResult result; // النتيجة اللي جاية من الـ API
   final Uint8List imageBytes;
 
-  static const _dark = Color(0xFF005411);
-  static const _bright = Color(0xFF22A93C);
 
   @override
   Widget build(BuildContext context) {
     return MediaQuery(
       data: MediaQuery.of(context).copyWith(textScaler: TextScaler.noScaling),
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.white,
         appBar: const ResultAppBar(),
         body: SafeArea(
           child: Center(
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 520),
+              constraints: const BoxConstraints(maxWidth: AppSpacing.maxContentWidth),
               child: SingleChildScrollView(
-                padding: EdgeInsets.fromLTRB(24.w, 4.h, 24.w, 24.h),
+                padding: EdgeInsets.fromLTRB(AppSpacing.pagePadding.w, 4.h, AppSpacing.pagePadding.w, AppSpacing.pagePadding.h),
                 child: Column(
                   children: [
                     // صورة الفاكهة
                     SizedBox(
                       width: double.infinity,
-                      height: 170.h,
+                      height: AppSpacing.resultImageHeight.h,
                       child: Image.memory(
                         imageBytes,
                         fit: BoxFit.contain,
                         errorBuilder: (_, _, _) => Icon(
                           Icons.image_not_supported,
                           size: 60.r,
-                          color: Colors.grey,
+                          color: AppColors.grey,
                         ),
                       ),
                     ),
@@ -53,38 +53,28 @@ class ResultScreen extends StatelessWidget {
                     // الاسم
                     Text(
                       result.name,
-                      style: TextStyle(
-                        fontFamily: 'Poppins',
-                        fontSize: 28.sp,
-                        fontWeight: FontWeight.w700,
-                        color: _dark,
-                      ),
+style: AppTextStyles.fruitName(),
                     ),
                     SizedBox(height: 10.h),
 
                     // Confidence
                     Container(
                       padding: EdgeInsets.symmetric(
-                        horizontal: 16.w,
+                        horizontal: AppSpacing.cardPadding.w,
                         vertical: 7.h,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFE9F5E1),
-                        borderRadius: BorderRadius.circular(30.r),
+                        color: AppColors.confidenceBackground,
+                        borderRadius: BorderRadius.circular(AppSpacing.pillRadius.r),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.check_box, size: 18.r, color: _bright),
+                          Icon(Icons.check_box, size: 18.r, color: AppColors.brightGreen),
                           SizedBox(width: 4.w),
                           Text(
                             'Confidence: ${result.confidence.toStringAsFixed(1)}%',
-                            style: TextStyle(
-                              fontFamily: 'Poppins',
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w600,
-                              color: _dark,
-                            ),
+style: AppTextStyles.confidence(),
                           ),
                         ],
                       ),
@@ -93,29 +83,25 @@ class ResultScreen extends StatelessWidget {
 
                     // كارد المعلومات
                     FruitInfoCard(result: result),
-                    SizedBox(height: 24.h),
+                    SizedBox(height: AppSpacing.pagePadding.h),
 
                     // زرار الرجوع
                     SizedBox(
                       width: double.infinity,
-                      height: 52.h,
+                      height: AppSpacing.classifyButtonHeight.h,
                       child: ElevatedButton.icon(
                         onPressed: () => Navigator.pop(context),
-                        icon: Icon(Icons.refresh, size: 22.r),
+                        icon: SvgPicture.asset(AppIcons.reclassify, width: 22.w, height: 22.h),
                         label: Text(
                           'Classify Another Image',
-                          style: TextStyle(
-                            fontFamily: 'Poppins',
-                            fontSize: 16.sp,
-                            fontWeight: FontWeight.w600,
-                          ),
+style: AppTextStyles.button(),
                         ),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: _dark,
-                          foregroundColor: Colors.white,
+                          backgroundColor: AppColors.buttonGreen,
+                          foregroundColor: AppColors.onPrimary,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14.r),
+                            borderRadius: BorderRadius.circular(AppSpacing.buttonRadius.r),
                           ),
                         ),
                       ),
