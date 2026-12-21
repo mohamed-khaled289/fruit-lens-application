@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/core/core.dart';
 import 'package:flutter_application_1/models/fruitmodels.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 // وصف الصف الثابت: أيقونة + عنوان + إزاي أجيب القيمة من الـ Model
 class _RowSpec {
   const _RowSpec(this.icon, this.label, this.read);
 
-  final IconData icon;
+  final String icon;
   final String label;
   final String Function(FruitResult) read;
 }
@@ -16,26 +18,24 @@ class FruitInfoCard extends StatelessWidget {
 
   final FruitResult result;
 
-  static const _dark = Color(0xFF005411);
-  static const _bg = Color(0xFFF4F6EC);
 
   static final List<_RowSpec> _rows = [
-    _RowSpec(Icons.restaurant, 'Calories', (r) => r.calories),
-    _RowSpec(Icons.public, 'Origin', (r) => r.origin),
-    _RowSpec(Icons.calendar_month, 'Season', (r) => r.season),
-    _RowSpec(Icons.palette, 'Color', (r) => r.color),
-    _RowSpec(Icons.sentiment_satisfied_alt, 'Taste', (r) => r.taste),
-    _RowSpec(Icons.inventory_2, 'Storage', (r) => r.storage),
+    _RowSpec(AppIcons.calories, 'Calories', (r) => r.calories),
+    _RowSpec(AppIcons.origin, 'Origin', (r) => r.origin),
+    _RowSpec(AppIcons.season, 'Season', (r) => r.season),
+    _RowSpec(AppIcons.color, 'Color', (r) => r.color),
+    _RowSpec(AppIcons.taste, 'Taste', (r) => r.taste),
+    _RowSpec(AppIcons.storage, 'Storage', (r) => r.storage),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 8.h),
+      padding: EdgeInsets.symmetric(horizontal: AppSpacing.cardPadding.w, vertical: 8.h),
       decoration: BoxDecoration(
-        color: _bg,
-        borderRadius: BorderRadius.circular(22.r),
+        color: AppColors.resultCardBackground,
+        borderRadius: BorderRadius.circular(AppSpacing.cardRadius.r),
       ),
       child: ListView.builder(
         shrinkWrap: true,
@@ -44,34 +44,24 @@ class FruitInfoCard extends StatelessWidget {
         itemCount: _rows.length,
         itemBuilder: (context, index) {
           final row = _rows[index];
-          return Padding(
-            padding: EdgeInsets.symmetric(vertical: 9.h),
+return SizedBox(
+            height: AppSpacing.resultRowHeight.h,
             child: Row(
               children: [
-                Icon(row.icon, size: 24.r, color: _dark),
-                SizedBox(width: 14.w),
+                SvgPicture.asset(row.icon, width: AppSpacing.resultIconSize.w, height: AppSpacing.resultIconSize.h),
+                SizedBox(width: AppSpacing.iconTextGap.w),
                 Expanded(
                   flex: 5,
                   child: Text(
                     row.label,
-                    style: TextStyle(
-                      fontFamily: 'Poppins',
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.w500,
-                      color: const Color(0xFF1B1B1B),
-                    ),
+style: AppTextStyles.resultLabel(),
                   ),
                 ),
                 Expanded(
                   flex: 6,
                   child: Text(
                     row.read(result),
-                    style: TextStyle(
-                      fontFamily: 'Poppins',
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.w500,
-                      color: const Color(0xFF3A3A3A),
-                    ),
+style: AppTextStyles.resultLabel().copyWith(color: AppColors.subtitleDark),
                   ),
                 ),
               ],

@@ -1,8 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/core/app/app_colors.dart';
-import 'package:flutter_application_1/core/app/app_fonts.dart';
+import 'package:flutter_application_1/core/core.dart';
 import 'package:flutter_application_1/models/brand_screen_content.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -27,12 +26,10 @@ class BrandHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final titleStyle = TextStyle(
-      fontFamily: AppFonts.primary,
+final titleStyle = AppTextStyles.splashTitle().copyWith(
       fontSize: titleFontSize.sp,
       fontWeight: FontWeight.w800,
       height: titleLineHeight,
-      color: AppColors.darkGreen,
     );
     final accent = content.accentWord;
     var accentStart = -1;
@@ -52,7 +49,7 @@ class BrandHeader extends StatelessWidget {
         children: [
           SvgPicture.asset(
             content.logoAsset,
-            width: math.min(width, 176.w),
+            width: math.min(width, AppSpacing.logoImageBoxSize.w),
           ),
           SizedBox(height: 12.h),
           if (accent == null || accentStart < 0)
@@ -80,11 +77,10 @@ class BrandHeader extends StatelessWidget {
             child: Text(
               content.subtitle,
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontFamily: AppFonts.primary,
+style: AppTextStyles.splashSubtitle().copyWith(
                 fontSize: subtitleFontSize.sp,
                 height: 1.35,
-                color: Colors.black,
+                color: AppColors.black,
               ),
             ),
           ),

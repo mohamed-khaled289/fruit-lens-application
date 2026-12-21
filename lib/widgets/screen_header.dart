@@ -1,8 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/core/app/app_colors.dart';
-import 'package:flutter_application_1/core/app/app_fonts.dart';
+import 'package:flutter_application_1/core/core.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 /// Displays the "Smart Fruit Recognition" title and a subtitle below it.
@@ -11,7 +10,7 @@ class ScreenHeader extends StatelessWidget {
     super.key,
     required this.subtitle,
     required this.maxWidth,
-    this.subtitleWidth = 26,
+    this.subtitleWidth = AppSpacing.defaultHeaderSubtitleWidth,
   });
 
   final String subtitle;
@@ -25,12 +24,10 @@ class ScreenHeader extends StatelessWidget {
       children: [
         Text.rich(
           TextSpan(
-            style: TextStyle(
-              fontFamily: AppFonts.primary,
+style: AppTextStyles.headline().copyWith(
               fontSize: 42.sp,
               fontWeight: FontWeight.w900,
               height: 1.14,
-              color: AppColors.darkGreen,
             ),
             children: const [
               TextSpan(text: 'Smart '),
@@ -49,13 +46,9 @@ class ScreenHeader extends StatelessWidget {
           child: Text(
             subtitle,
             textAlign: TextAlign.center,
-            style: TextStyle(
-              fontWeight: FontWeight(400),
-              fontFamily: AppFonts.primary,
-              fontSize: 18.sp,
+style: AppTextStyles.subtitle().copyWith(
               height: 1.3,
-              color: Colors.black,
-              // color: AppColors.subtitleDark,
+              color: AppColors.black,
             ),
           ),
         ),

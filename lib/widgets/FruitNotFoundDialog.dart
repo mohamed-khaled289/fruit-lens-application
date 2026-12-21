@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/core/core.dart';
 
-import 'package:flutter_application_1/core/app/app_assets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class FruitNotFoundDialog extends StatelessWidget {
@@ -20,15 +20,15 @@ class FruitNotFoundDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 330.w,
-      constraints: BoxConstraints(minHeight: 310.h),
+      width: AppSpacing.dialogWidth.w,
+      constraints: BoxConstraints(minHeight: AppSpacing.dialogMinHeight.h),
       padding: EdgeInsets.fromLTRB(20.w, 22.h, 20.w, 20.h),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(28.r),
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(AppSpacing.dialogRadius.r),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.14),
+            color: AppColors.dialogShadow,
             blurRadius: 23,
             // offset: const Offset(0, 10),
           ),
@@ -41,7 +41,7 @@ class FruitNotFoundDialog extends StatelessWidget {
             Image.asset(imageAsset!, height: 120.h, fit: BoxFit.contain)
           else
             SizedBox(
-              width: 330.w,
+              width: AppSpacing.dialogWidth.w,
               height: 150.h,
               child: Stack(
                 alignment: Alignment.center,
@@ -55,51 +55,35 @@ class FruitNotFoundDialog extends StatelessWidget {
                 ],
               ),
             ),
-          SizedBox(height: 14.h),
+          SizedBox(height: AppSpacing.iconTextGap.h),
           Text(
             title,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontFamily: 'Poppins',
-              fontSize: 24,
-              fontWeight: FontWeight.w700,
-              color: Color(0xFF005411),
-            ),
+style: AppTextStyles.dialogTitle(),
           ),
           SizedBox(height: 8.h),
           Text(
             message,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontFamily: 'Poppins',
-              fontStyle: FontStyle.normal,
-              fontSize: 12,
-              height: 1.4,
-              fontWeight: FontWeight(800),
-              color: Color(0xFF555555),
-            ),
+style: AppTextStyles.dialogBody(),
           ),
           SizedBox(height: 22.h),
           SizedBox(
-            width: 299.w,
-            height: 42.h,
+            width: AppSpacing.dialogButtonWidth.w,
+            height: AppSpacing.dialogButtonHeight.h,
             child: ElevatedButton(
               onPressed: onOk,
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF005411),
-                foregroundColor: Colors.white,
+                backgroundColor: AppColors.buttonGreen,
+                foregroundColor: AppColors.onPrimary,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16.r),
+                  borderRadius: BorderRadius.circular(AppSpacing.buttonRadius.r),
                 ),
               ),
-              child: const Text(
+child: Text(
                 'OK',
-                style: TextStyle(
-                  fontFamily: 'Poppins',
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
-                ),
+                style: AppTextStyles.button(),
               ),
             ),
           ),
