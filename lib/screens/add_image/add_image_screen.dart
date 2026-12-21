@@ -2,13 +2,12 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/core/core.dart';
-import 'package:flutter_application_1/models/fruitmodels.dart';
-import 'package:flutter_application_1/sevices/api.dart';
-import 'package:flutter_application_1/screens/add_image/fruit_not_found_screen.dart';
+import 'package:flutter_application_1/screens/add_image/identify_fruit_action.dart';
+import 'package:flutter_application_1/widgets/fruit_not_found_dialog_overlay.dart';
+import 'package:flutter_application_1/widgets/identify_fruit_button.dart';
 import 'package:flutter_application_1/widgets/imagepicker.dart';
 import 'package:flutter_application_1/widgets/screen_header.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
 
 class AddImageScreen extends StatefulWidget {
@@ -39,35 +38,31 @@ class _AddImageScreenState extends State<AddImageScreen> {
 
     setState(() => _isLoading = true);
 
-    try {
-      final FruitResult? result = await FruitApi.classify(image);
-
-      if (!mounted) return;
-
-      if (result == null) {
+    await IdentifyFruitAction.run(
+      image: image,
+      isMounted: () => mounted,
+      onNotFound: () {
         setState(() {
           _notFoundTitle = 'Fruit Not Found!';
           _notFoundMessage =
               "This fruit isn't supported yet. We're working on adding more fruits to FruitLens.";
           _showNotFoundDialog = true;
         });
-        return;
-      }
-
-      final imageBytes = await image.readAsBytes();
-      if (!mounted) return;
-
-      await Navigator.pushNamed(
-        context,
-        AppRoutes.result,
-        arguments: ResultRouteArguments(result: result, imageBytes: imageBytes),
-      );
-    } catch (e) {
-      if (!mounted) return;
-      _showMessage('Could not reach the server. Is it running?');
-    } finally {
-      if (mounted) setState(() => _isLoading = false);
-    }
+      },
+      onIdentified: (result, imageBytes) async {
+        await Navigator.pushNamed(
+          context,
+          AppRoutes.result,
+          arguments:
+              ResultRouteArguments(result: result, imageBytes: imageBytes),
+        );
+      },
+      onError: () =>
+          _showMessage('Could not reach the server. Is it running?'),
+      onFinished: () {
+        if (mounted) setState(() => _isLoading = false);
+      },
+    );
   }
 
   @override
@@ -134,48 +129,12 @@ class _AddImageScreenState extends State<AddImageScreen> {
                           });
                         },
                       ),
-                      if (hasImage) ...[
-                        SizedBox(height: AppSpacing.identifyButtonTopGap),
-                        SizedBox(
-                          width: math.min(
-                            AppSpacing.identifyButtonWidth,
-                            width - AppSpacing.pagePaddingWidth * 2,
-                          ),
-                          height: AppSpacing.identifyButtonHeight,
-                          child: ElevatedButton(
-                            onPressed: _isLoading ? null : _onIdentifyPressed,
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.buttonGreen,
-                              foregroundColor: AppColors.onPrimary,
-                              elevation: 0,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(
-                                  AppSpacing.smallButtonRadius,
-                                ),
-                              ),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  _isLoading
-                                      ? 'Identifying...'
-                                      : 'Identify Fruit',
-                                  style: AppTextStyles.identifyButton(),
-                                ),
-                                SizedBox(
-                                  width: AppSpacing.identifyButtonIconGap,
-                                ),
-                                SvgPicture.asset(
-                                  AppIcons.arrowRight,
-                                  width: AppSpacing.identifyArrowWidth,
-                                  height: AppSpacing.identifyArrowHeight,
-                                ),
-                              ],
-                            ),
-                          ),
+                      if (hasImage)
+                        IdentifyFruitButton(
+                          contentWidth: width,
+                          isLoading: _isLoading,
+                          onPressed: _onIdentifyPressed,
                         ),
-                      ],
                       // الصورة اللي تحت: عرضها ثابت من التصميم،
                       // وقاعدة تحت بمسافة ثابتة من آخر الشاشة
                       Expanded(
@@ -198,18 +157,11 @@ class _AddImageScreenState extends State<AddImageScreen> {
                   ),
                 ),
                 if (_showNotFoundDialog)
-                  Positioned.fill(
-                    child: ColoredBox(
-                      color: AppColors.dialogScrim,
-                      child: Center(
-                        child: FruitNotFoundScreen(
-                          title: _notFoundTitle,
-                          message: _notFoundMessage,
-                          onOk: () =>
-                              setState(() => _showNotFoundDialog = false),
-                        ),
-                      ),
-                    ),
+                  FruitNotFoundDialogOverlay(
+                    title: _notFoundTitle,
+                    message: _notFoundMessage,
+                    onOk: () =>
+                        setState(() => _showNotFoundDialog = false),
                   ),
               ],
             ),
