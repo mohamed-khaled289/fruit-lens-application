@@ -134,6 +134,24 @@ abstract final class AppTextStyles {
     );
   }
 
+  static TextStyle loading() {
+    return TextStyle(
+      fontFamily: AppFonts.display,
+      fontSize: 20.sp,
+      fontWeight: FontWeight.w700,
+      color: AppColors.white,
+    );
+  }
+
+  static TextStyle addImageButton() {
+    return TextStyle(
+      fontFamily: AppFonts.primary,
+      fontSize: 16.5.sp.clamp(13.0, 18.0),
+      fontWeight: FontWeight.w600,
+      color: AppColors.white,
+    );
+  }
+
   static TextStyle dialogBody() {
     return TextStyle(
       fontFamily: AppFonts.primary,

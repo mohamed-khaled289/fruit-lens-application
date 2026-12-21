@@ -45,6 +45,28 @@ abstract final class AppSpacing {
   static const welcomeBasketWidth = 360.0;
   static const welcomeBasketHeight = 327.0;
 
+  // مقاسات متكررة في الشاشات، بأسماء معبّرة عن مكانها.
+  static const maxContentWidth = 520.0;
+  static const smallButtonRadius = 12.0;
+  static const sheetRadius = 24.0;
+  static const sheetPadding = 20.0;
+  static const cornerLogoSize = 100.0;
+  static const headerSubtitleWidth = 360.0;
+  static const defaultHeaderSubtitleWidth = 260.0;
+  static const getStartedSubtitleWidth = 250.0;
+  static const getStartedButtonWidth = 263.0;
+  static const identifyButtonWidth = 248.0;
+  static const identifyButtonHeight = 48.0;
+  static const resultImageHeight = 170.0;
+  static const topBarIconSize = 30.0;
+  static const placeholderIconSize = 46.0;
+  static const sourceLeadingIconSize = 24.0;
+  static const dialogWidth = 330.0;
+  static const dialogMinHeight = 310.0;
+  static const dialogButtonWidth = 299.0;
+  static const splashTopGap = 100.0;
+  static const splashLoadingGap = 120.0;
+
   /// عامل القياس القديم قبل حزمة flutter_screenutil.
   /// اتساب عشان أي كود قديم بيستخدمه ما يتكسرش،
   /// والجديد يستخدم .w و.h و.sp و.r على طول.

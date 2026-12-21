@@ -4,6 +4,13 @@ import 'package:flutter/material.dart';
 /// القيم مأخوذة من شاشات FruitLens الستة (393 × 852).
 abstract final class AppColors {
   static const white = Color(0xFFFFFFFF);
+  static const black = Color(0xFF000000);
+  static const grey = Color(0xFF9E9E9E);
+  static const error = Color(0xFFF44336);
+  static const errorBorder = Color(0xFFFFCDD2);
+  static const overlayBlack54 = Color(0x8A000000);
+  static const dialogScrim = Color(0x59000000);
+  static const dialogShadow = Color(0x24000000);
 
   /// الأخضر الداكن للعناوين.
   static const darkGreen = Color(0xFF00470E);

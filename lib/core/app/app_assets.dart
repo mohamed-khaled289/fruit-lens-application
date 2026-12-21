@@ -21,6 +21,10 @@ abstract final class AppAssets {
   static const unsupportedFruitWarning =
       'assets/images/unsupported_fruit_warning.png';
 
+  /// صورة الفاكهة في شاشة النتيجة، بتتبني من اسم الفاكهة.
+  static String fruitImage(String fruitName) =>
+      'assets/images/${fruitName.toLowerCase()}.png';
+
   // الشعار والأيقونات المتجهة
   static const fruitLensLogo = 'assets/icons/fruitlens_logo.svg';
   static const cameraIcon = 'assets/icons/camera_icon.svg';
