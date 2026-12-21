@@ -134,12 +134,19 @@ abstract final class AppTextStyles {
     );
   }
 
+  /// كلمة Loading... في شاشة البداية، بمقاسات التصميم:
+  /// حجم 22، وزن عادي، ارتفاع سطر 100%، وتباعد حروف
+  /// ‎-4%‎، ولون أخضر داكن بشفافية تقارب 32%.
+  /// خط التصميم Imprint MT Shadow مش موجود في المشروع،
+  /// فبيتستخدم خط العرض الحالي لحد ما يضاف ملف الخط.
   static TextStyle loading() {
     return TextStyle(
       fontFamily: AppFonts.display,
-      fontSize: 20.sp,
-      fontWeight: FontWeight.w700,
-      color: AppColors.white,
+      fontSize: 22.sp,
+      fontWeight: FontWeight.w400,
+      height: 1,
+      letterSpacing: (-22 * 0.04).sp,
+      color: AppColors.loadingGreen,
     );
   }
 

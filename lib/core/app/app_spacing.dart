@@ -137,15 +137,27 @@ abstract final class AppSpacing {
   static double get sourceArrowWidth => 30.w;
   static double get sourceArrowHeight => 30.h;
 
-  // شاشة البداية.
+  // شاشة البداية. المواضع دي إحداثيات Figma نفسها على
+  // شاشة التصميم 393 × 852، وأي تظبيط لمكان أو مقاس
+  // الصورة أو كلمة Loading يتعمل من هنا بس.
   static double get splashTopGap => 100.h;
-  static double get splashLoadingGap => 120.h;
   static double get brandLogoTitleGap => 12.h;
   static double get brandTitleSubtitleGap => 8.h;
 
-  /// الحشوة تحت صورة شاشة البداية، قيمة ثابتة
-  /// كانت مكتوبة من غير تظبيط واتسابت زي ما هي.
-  static const splashImageBottomPadding = 90.0;
+  // صندوق صورة الفاكهة: عرضه عرض الشاشة كله، وبيبدأ
+  // من فوق عند 513 وارتفاعه 416، فبيعدّي آخر الشاشة
+  // من تحت وبيتقص زي التصميم (Scale: Crop).
+  static double get splashImageWidth => 393.w;
+  static double get splashImageHeight => 416.h;
+  static double get splashImageTop => 513.h;
+  static double get splashImageLeft => 2.w;
+
+  // كلمة Loading... قاعدة فوق الصورة على طول:
+  // آخرها عند 513 وهو أول الصورة بالظبط.
+  static double get splashLoadingWidth => 97.w;
+  static double get splashLoadingHeight => 25.h;
+  static double get splashLoadingTop => 488.h;
+  static double get splashLoadingLeft => 150.w;
 
   // شاشة البدء.
   static double get getStartedTopGap => 58.h;
