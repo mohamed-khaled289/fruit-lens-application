@@ -74,7 +74,13 @@ abstract final class AppSpacing {
   // (أصغر من صندوق التصميم، زي ما كانت قبل قصّ
   // الفراغ الشفاف من الصورة).
   static double get welcomeBasketDisplayWidth => 360.w;
-  static double get welcomeBasketDisplayHeight => 327.h;
+
+  // نسبة ارتفاع السلة لعرضها في التصميم (327 على 360).
+  // الارتفاع بيتحسب من العرض مش من طول الشاشة، فالنسبة
+  // تفضل ثابتة على الشاشات القصيرة والصورة ما تتضغطش.
+  static const welcomeBasketAspectRatio = 327 / 360;
+  static double get welcomeBasketDisplayHeight =>
+      welcomeBasketDisplayWidth * welcomeBasketAspectRatio;
   static double get welcomeBasketCoverHeight => 18.w;
 
   // عروض النص الفرعي تحت العنوان الرئيسي.
@@ -94,6 +100,12 @@ abstract final class AppSpacing {
   // ناقص حشوة الصفحة من الناحيتين (393 - 24 - 24)،
   // وبتقعد تحت بمسافة pagePaddingHeight من آخر الشاشة.
   static double get addImageIllustrationWidth => 393.w;
+
+  // نسبة ارتفاع صورة الفاكهة اللي تحت لعرضها
+  // (أبعاد الصورة نفسها 1560 × 1288)، ومسافة نزولها
+  // تحت آخر الشاشة فتتقص من تحت زي التصميم.
+  static const addImageFruitAspectRatio = 1288 / 1560;
+  static double get addImageFruitBottomOffset => 20.h;
 
   static double get resultImageHeight => 170.h;
 
@@ -148,12 +160,19 @@ abstract final class AppSpacing {
   static double get brandLogoTitleGap => 12.h;
   static double get brandTitleSubtitleGap => 8.h;
 
-  // صندوق صورة الفاكهة: عرضه عرض الشاشة كله، وبيبدأ
-  // من فوق عند 513 وارتفاعه 416، فبيعدّي آخر الشاشة
-  // من تحت وبيتقص زي التصميم (Scale: Crop).
+  // صندوق صورة الفاكهة: عرضه عرض الشاشة كله، وارتفاعه
+  // بيتحسب من عرضه بنسبة التصميم (416 على 393) مش من
+  // طول الشاشة، فالنسبة تفضل ثابتة على الشاشات القصيرة.
+  // الصورة متثبتة من تحت وبتعدّي آخر الشاشة بمقدار
+  // splashImageBottomOverflow فتتقص زي التصميم
+  // (Scale: Crop)، وعلى مقاس التصميم أولها عند 513
+  // بالظبط زي ما كان (852 - 416 + 77 = 513).
   static double get splashImageWidth => 393.w;
-  static double get splashImageHeight => 416.h;
-  static double get splashImageTop => 513.h;
+  static const splashImageAspectRatio = 416 / 393;
+  static double get splashImageHeight =>
+      splashImageWidth * splashImageAspectRatio;
+  static double get splashImageBottomOverflow => 77.h;
+  static double get splashImageBottomPadding => 80.h;
   static double get splashImageLeft => 2.w;
 
   // كلمة Loading... قاعدة فوق الصورة على طول:
