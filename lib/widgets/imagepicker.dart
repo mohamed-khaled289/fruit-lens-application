@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_application_1/core/core.dart';
 
 import 'package:flutter_application_1/models/source_card_model.dart';
-import 'package:flutter_application_1/screens/image_source_screen.dart';
+import 'package:flutter_application_1/screens/add_image/image_source_screen.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 
