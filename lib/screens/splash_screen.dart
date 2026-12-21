@@ -48,7 +48,10 @@ class _SplashScreenState extends State<SplashScreen> {
         bottom: false,
         child: LayoutBuilder(
           builder: (context, constraints) {
-            final width = math.min(constraints.maxWidth, AppSpacing.maxContentWidth);
+            final width = math.min(
+              constraints.maxWidth,
+              AppSpacing.maxContentWidth,
+            );
             final height = constraints.maxHeight;
 
             return Center(
@@ -70,15 +73,12 @@ class _SplashScreenState extends State<SplashScreen> {
                         ],
                         stops: [0.0, 0.4, 0.6, 1.0],
                       ).createShader(bounds),
-                      child: Text(
-                        'Loading...',
-style: AppTextStyles.loading(),
-                      ),
+                      child: Text('Loading...', style: AppTextStyles.loading()),
                     ),
                     const Spacer(),
                     // Trim extra white margin in the 1024x1024 image without cropping fruits.
                     ConstrainedBox(
-                      constraints: BoxConstraints(maxHeight: height * 0.30),
+                      constraints: BoxConstraints(maxHeight: height * ),
                       child: FittedBox(
                         fit: BoxFit.contain,
                         alignment: Alignment.bottomCenter,

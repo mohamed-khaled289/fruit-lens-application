@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_application_1/core/core.dart';
 
 import 'package:flutter_application_1/models/source_card_model.dart';
@@ -179,7 +180,7 @@ class _FruitImagePickerBoxState extends State<FruitImagePickerBox> {
       } else {
         options.add(
           SourceCardModel(
-leading: Icon(
+            leading: Icon(
               size: AppSpacing.sourceIconSize.r,
               Icons.delete_outline,
               color: AppColors.error,
@@ -265,7 +266,10 @@ leading: Icon(
 
   Widget _buildEmptyState() {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: AppSpacing.cardPadding.w, vertical: 12.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacing.cardPadding.w,
+        vertical: 12.h,
+      ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -280,11 +284,13 @@ leading: Icon(
             padding: EdgeInsets.symmetric(horizontal: 50.w, vertical: 12.h),
             decoration: BoxDecoration(
               color: AppColors.buttonGreen,
-              borderRadius: BorderRadius.circular(AppSpacing.smallButtonRadius.r),
+              borderRadius: BorderRadius.circular(
+                AppSpacing.smallButtonRadius.r,
+              ),
             ),
             child: Text(
               widget.buttonText,
-style: AppTextStyles.addImageButton(),
+              style: AppTextStyles.addImageButton(),
             ),
           ),
         ],
