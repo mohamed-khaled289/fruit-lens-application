@@ -30,7 +30,6 @@ class FruitNotFoundDialog extends StatelessWidget {
           BoxShadow(
             color: AppColors.dialogShadow,
             blurRadius: 23,
-            // offset: const Offset(0, 10),
           ),
         ],
       ),
