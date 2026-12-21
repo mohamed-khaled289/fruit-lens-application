@@ -29,36 +29,6 @@ abstract final class AppAssets {
   static String fruitImage(String fruitName) =>
       'assets/images/${fruitName.toLowerCase()}.png';
 
-  // الشعار والأيقونات المتجهة
+  // الشعار المتجه (باقي الأيقونات في AppIcons)
   static const fruitLensLogo = 'assets/icons/fruitlens_logo.svg';
-  static const cameraIcon = 'assets/icons/camera_icon.svg';
-  static const galleryIcon = 'assets/icons/gallery_icon.svg';
-  static const arrowRightIcon = 'assets/icons/arrow_right_icon.svg';
-  static const arrowBackIcon = 'assets/icons/arrow_back_icon.svg';
-  static const reclassifyIcon = 'assets/icons/reclassify_icon.svg';
-  static const imagePlaceholderIcon =
-      'assets/icons/image_placeholder_icon.svg';
-  static const caloriesIcon = 'assets/icons/calories_icon.svg';
-  static const originIcon = 'assets/icons/origin_icon.svg';
-  static const colorIcon = 'assets/icons/color_icon.svg';
-  static const seasonIcon = 'assets/icons/season_icon.svg';
-  static const tasteIcon = 'assets/icons/taste_icon.svg';
-  static const storageIcon = 'assets/icons/storage_icon.svg';
-
-  // أسماء قديمة من المشروع الحالي، بتشاور على المسارات الجديدة.
-  // اتسابت عشان نقل الثوابت ما يكسرش الشاشات، وتتشال بعد تحديثها.
-  // ملحوظة: الشعار والأيقونتان بقوا SVG، فالشاشات اللي كانت
-  // بتعرضهم كصور لازم تتعرض بحزمة flutter_svg بدل Image.asset.
-  @Deprecated('Use fruitLensLogo instead')
-  static const fruitLensLogo3x = fruitLensLogo;
-  @Deprecated('Use splashFruitArrangement instead')
-  static const splashFruitArrangement3x = splashFruitArrangement;
-  @Deprecated('Use welcomeFruitBasket instead')
-  static const welcomeFruitBasket3x = welcomeFruitBasket;
-  @Deprecated('Use addImageFruitArrangement instead')
-  static const fruitSelectionIllustration3x = addImageFruitArrangement;
-  @Deprecated('Use galleryIcon instead')
-  static const galleryPickerIcon3x = galleryIcon;
-  @Deprecated('Use cameraIcon instead')
-  static const cameraIcon3x = cameraIcon;
 }

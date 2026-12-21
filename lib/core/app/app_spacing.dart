@@ -1,7 +1,3 @@
-import 'dart:math' as math;
-
-import 'package:flutter/material.dart';
-
 /// المقاسات والمسافات والزوايا من التصميم.
 /// كل القيم على مقاس شاشة التصميم 393 × 852،
 /// وعند الاستخدام حط .w بعد العرض و.h بعد الارتفاع
@@ -40,10 +36,6 @@ abstract final class AppSpacing {
   /// عرض الشعار اللي بيبان فعليًا، كما اتظبط في المشروع.
   static const visibleLogoWidth = 112.0;
 
-  // صورة سلة الفاكهة مصممة تملأ الصندوق ده مع قص بصري،
-  // يعني BoxFit.cover مع نفس نسبة العرض للارتفاع، مش contain.
-  static const welcomeBasketWidth = 360.0;
-  static const welcomeBasketHeight = 327.0;
 
   // العرض اللي السلة بتظهر بيه فعليًا في الشاشة (أصغر من صندوق
   // التصميم، زي ما كانت قبل قصّ الفراغ الشفاف من الصورة).
@@ -75,15 +67,4 @@ abstract final class AppSpacing {
   static const dialogButtonWidth = 299.0;
   static const splashTopGap = 100.0;
   static const splashLoadingGap = 120.0;
-
-  /// عامل القياس القديم قبل حزمة flutter_screenutil.
-  /// اتساب عشان أي كود قديم بيستخدمه ما يتكسرش،
-  /// والجديد يستخدم .w و.h و.sp و.r على طول.
-  @Deprecated('Use flutter_screenutil .w/.h/.sp/.r instead')
-  static double scaleFor(Size size) {
-    return math
-        .min(size.width / designWidth, size.height / designHeight)
-        .clamp(0.75, 1.35)
-        .toDouble();
-  }
 }
