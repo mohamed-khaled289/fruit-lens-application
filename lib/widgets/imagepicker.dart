@@ -230,21 +230,26 @@ class _FruitImagePickerBoxState extends State<FruitImagePickerBox> {
 
         return GestureDetector(
           onTap: onBoxTap,
-          child: Container(
-            width: boxWidth,
-            height: widget.height ?? AppSpacing.dashedBoxHeight,
-            decoration: BoxDecoration(
-              color: boxColor,
-              borderRadius: BorderRadius.circular(
-                widget.borderRadius ?? AppSpacing.cardRadius,
-              ),
-              border: Border.all(
-                color: widget.borderColor,
-                width: AppSpacing.dashedBorderWidth.clamp(1.0, 1.5),
-              ),
+          child: CustomPaint(
+            foregroundPainter: _DashedBorderPainter(
+              color: widget.borderColor,
+              strokeWidth: AppSpacing.dashedBorderWidth.clamp(1.0, 1.5),
+              radius: widget.borderRadius ?? AppSpacing.cardRadius,
+              dashLength: AppSpacing.dashedBorderDashLength,
+              gapLength: AppSpacing.dashedBorderGapLength,
             ),
-            clipBehavior: Clip.antiAlias,
-            child: _buildContent(),
+            child: Container(
+              width: boxWidth,
+              height: widget.height ?? AppSpacing.dashedBoxHeight,
+              decoration: BoxDecoration(
+                color: boxColor,
+                borderRadius: BorderRadius.circular(
+                  widget.borderRadius ?? AppSpacing.cardRadius,
+                ),
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: _buildContent(),
+            ),
           ),
         );
       },
@@ -329,4 +334,49 @@ class _FruitImagePickerBoxState extends State<FruitImagePickerBox> {
       ],
     );
   }
+}
+
+/// إطار متقطع حوالين صندوق اختيار الصورة زي التصميم.
+class _DashedBorderPainter extends CustomPainter {
+  const _DashedBorderPainter({
+    required this.color,
+    required this.strokeWidth,
+    required this.radius,
+    required this.dashLength,
+    required this.gapLength,
+  });
+
+  final Color color;
+  final double strokeWidth;
+  final double radius;
+  final double dashLength;
+  final double gapLength;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = strokeWidth;
+    final rect = Offset(strokeWidth / 2, strokeWidth / 2) &
+        Size(size.width - strokeWidth, size.height - strokeWidth);
+    final path = Path()
+      ..addRRect(RRect.fromRectAndRadius(rect, Radius.circular(radius)));
+    for (final metric in path.computeMetrics()) {
+      var distance = 0.0;
+      while (distance < metric.length) {
+        final end = math.min(distance + dashLength, metric.length);
+        canvas.drawPath(metric.extractPath(distance, end), paint);
+        distance = end + gapLength;
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DashedBorderPainter oldDelegate) =>
+      color != oldDelegate.color ||
+      strokeWidth != oldDelegate.strokeWidth ||
+      radius != oldDelegate.radius ||
+      dashLength != oldDelegate.dashLength ||
+      gapLength != oldDelegate.gapLength;
 }
