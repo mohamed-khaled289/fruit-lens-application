@@ -83,10 +83,22 @@ class _SplashScreenState extends State<SplashScreen> {
                     left: AppSpacing.splashLoadingLeft,
                     width: AppSpacing.splashLoadingWidth,
                     height: AppSpacing.splashLoadingHeight,
-                    child: Text(
-                      'Loading...',
-                      style: AppTextStyles.loading(),
-                      textAlign: TextAlign.center,
+                    child: ShaderMask(
+                      blendMode: BlendMode.srcIn,
+                      shaderCallback: (bounds) => const LinearGradient(
+                        colors: [
+                          AppColors.darkGreen,
+                          AppColors.darkGreen,
+                          AppColors.splashFade,
+                          AppColors.splashFade,
+                        ],
+                        stops: [0.0, 0.4, 0.6, 1.0],
+                      ).createShader(bounds),
+                      child: Text(
+                        'Loading...',
+                        style: AppTextStyles.loading(),
+                        textAlign: TextAlign.center,
+                      ),
                     ),
                   ),
                 ],
