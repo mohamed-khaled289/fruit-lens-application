@@ -44,8 +44,8 @@ padding: EdgeInsets.only(top: 12.h),
                           child: FittedBox(
                             fit: BoxFit.contain,
                             child: SizedBox(
-                              width: AppSpacing.welcomeBasketWidth.w,
-                              height: AppSpacing.welcomeBasketHeight.h,
+                              width: AppSpacing.welcomeBasketDisplayWidth.w,
+                              height: AppSpacing.welcomeBasketDisplayHeight.h,
                               child: Image.asset(
                                 AppAssets.welcomeFruitBasket,
                                 fit: BoxFit.contain,
