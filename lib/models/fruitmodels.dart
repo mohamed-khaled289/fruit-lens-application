@@ -1,3 +1,5 @@
+import 'package:flutter_application_1/core/core.dart';
+
 class FruitResult {
   const FruitResult({
     required this.imagePath,
@@ -27,7 +29,7 @@ class FruitResult {
     final name = json['fruit'] as String;
 
     return FruitResult(
-      imagePath: 'assets/images/${name.toLowerCase()}.png',
+      imagePath: AppAssets.fruitImage(name),
       name: name,
       confidence: (json['confidence'] as num).toDouble(),
       calories: field('calories'),
