@@ -20,88 +20,100 @@ class GetStartedScreen extends StatelessWidget {
       body: SafeArea(
         bottom: false,
         child: Center(
-              child: SizedBox(
-                width: width,
-                child: Column(
-                  children: [
-                    SizedBox(height: AppSpacing.getStartedTopGap),
-                    Image.asset(
-                      AppAssets.fruitLensLogo,
-                      height: AppSpacing.logoImageBoxHeight,
-                      width: math.min(width, AppSpacing.logoImageBoxWidth),
-                    ),
-                    ScreenHeader(
-                      subtitle:
-                          'Identify any fruit instantly and discover its details',
-                      maxWidth: width,
-                      subtitleWidth: AppSpacing.getStartedSubtitleWidth,
-                    ),
-                    SizedBox(height: AppSpacing.getStartedBasketTopGap),
-                    Expanded(
-                      child: Center(
-                        child: Padding(
-padding: EdgeInsets.only(top: AppSpacing.getStartedBasketTopPadding),
-                          child: FittedBox(
-                            fit: BoxFit.contain,
-                            child: SizedBox(
-                              width: AppSpacing.welcomeBasketDisplayWidth,
-                              height: AppSpacing.welcomeBasketDisplayHeight,
-                              child: Image.asset(
-                                AppAssets.welcomeFruitBasket,
-                                fit: BoxFit.contain,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    Padding(
-                      padding: EdgeInsets.only(
-                        top: AppSpacing.pagePaddingHeight,
-                        bottom: AppSpacing.getStartedButtonBottomPadding,
-                      ),
-                      child: SizedBox(
-                        width: math.min(
-                          AppSpacing.getStartedButtonWidth,
-                          width - AppSpacing.pagePaddingWidth * 2,
-                        ),
-                        height: AppSpacing.primaryButtonHeight,
-                        child: ElevatedButton(
-                          onPressed: () {
-                            Navigator.pushNamed(context, AppRoutes.addImage);
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.buttonGreen,
-                            foregroundColor: AppColors.onPrimary,
-
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(AppSpacing.buttonRadius),
-                            ),
-                          ),
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-Text(
-                                  'Get started',
-                                  style: AppTextStyles.button(),
-                                ),
-                                SizedBox(width: AppSpacing.buttonIconGap),
-                                SvgPicture.asset(
-                                  AppIcons.arrowRight,
-                                  width: AppSpacing.buttonArrowWidth,
-                                  height: AppSpacing.buttonArrowHeight,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
+          child: SizedBox(
+            width: width,
+            child: Column(
+              children: [
+                SizedBox(height: AppSpacing.getStartedTopGap),
+                Image.asset(
+                  AppAssets.fruitLensLogo,
+                  height: AppSpacing.logoImageBoxHeight,
+                  width: math.min(width, AppSpacing.logoImageBoxWidth),
                 ),
-              ),
+                ScreenHeader(
+                  subtitle:
+                      'Identify any fruit instantly and discover its details',
+                  maxWidth: width,
+                  subtitleWidth: AppSpacing.getStartedSubtitleWidth,
+                ),
+                SizedBox(height: AppSpacing.getStartedBasketTopGap),
+                Expanded(
+                  child: OverflowBox(
+                    alignment: Alignment.bottomCenter,
+                    minWidth: 0,
+                    minHeight: 0,
+                    maxWidth: AppSpacing.welcomeBasketDisplayWidth,
+                    maxHeight: AppSpacing.welcomeBasketDisplayHeight,
+                    child: SizedBox(
+                      width: AppSpacing.welcomeBasketDisplayWidth,
+                      height: AppSpacing.welcomeBasketDisplayHeight,
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          Image.asset(
+                            AppAssets.welcomeFruitBasket,
+                            fit: BoxFit.contain,
+                          ),
+                          Positioned(
+                            left: 0,
+                            right: 0,
+                            bottom: 0,
+                            height: AppSpacing.welcomeBasketCoverHeight,
+                            child: ColoredBox(
+                              color: AppColors.white.withValues(alpha: 0.95),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: EdgeInsets.only(
+                    top: AppSpacing.pagePaddingHeight,
+                    bottom: AppSpacing.getStartedButtonBottomPadding,
+                  ),
+                  child: SizedBox(
+                    width: math.min(
+                      AppSpacing.getStartedButtonWidth,
+                      width - AppSpacing.pagePaddingWidth * 2,
+                    ),
+                    height: AppSpacing.primaryButtonHeight,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        Navigator.pushNamed(context, AppRoutes.addImage);
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.buttonGreen,
+                        foregroundColor: AppColors.onPrimary,
+
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(
+                            AppSpacing.buttonRadius,
+                          ),
+                        ),
+                      ),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text('Get started', style: AppTextStyles.button()),
+                            SizedBox(width: AppSpacing.buttonIconGap),
+                            SvgPicture.asset(
+                              AppIcons.arrowRight,
+                              width: AppSpacing.buttonArrowWidth,
+                              height: AppSpacing.buttonArrowHeight,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );

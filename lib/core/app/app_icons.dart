@@ -19,7 +19,7 @@ import 'package:flutter/material.dart';
 
 abstract final class AppIcons {
   /// سهم زر Get started وبطاقات اختيار مصدر الصورة.
-  static const arrowRight = 'assets/icons/arrow_right_icon.svg';
+  static const arrowRight = 'assets/icons/arrow-right.svg';
 
   /// سهم الرجوع في الشريط العلوي لشاشة النتيجة.
   static const arrowBack = 'assets/icons/arrow_back_icon.svg';

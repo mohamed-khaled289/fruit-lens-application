@@ -72,8 +72,9 @@ abstract final class AppSpacing {
   // العرض اللي السلة بتظهر بيه فعليًا في شاشة البدء
   // (أصغر من صندوق التصميم، زي ما كانت قبل قصّ
   // الفراغ الشفاف من الصورة).
-  static double get welcomeBasketDisplayWidth => 305.w;
-  static double get welcomeBasketDisplayHeight => 239.h;
+  static double get welcomeBasketDisplayWidth => 360.w;
+  static double get welcomeBasketDisplayHeight => 327.h;
+  static double get welcomeBasketCoverHeight => 18.w;
 
   // عروض النص الفرعي تحت العنوان الرئيسي.
   static double get headerSubtitleWidth => 360.w;
@@ -170,12 +171,12 @@ abstract final class AppSpacing {
 
   // شاشة البدء.
   static double get getStartedTopGap => 58.h;
-  static double get getStartedBasketTopGap => 28.h;
-  static double get getStartedBasketTopPadding => 12.h;
+  static double get getStartedBasketTopGap => 23.h;
+  static double get getStartedBasketTopPadding => 6.h;
   static double get getStartedButtonBottomPadding => 42.h;
   static double get buttonIconGap => 18.w;
-  static double get buttonArrowWidth => 22.r;
-  static double get buttonArrowHeight => 22.r;
+  static double get buttonArrowWidth => 20.r;
+  static double get buttonArrowHeight => 16.r;
 
   // شاشة إضافة صورة.
   static double get headerBoxGap => 28.h;

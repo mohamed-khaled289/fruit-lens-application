@@ -63,8 +63,8 @@ class BrandHeader extends StatelessWidget {
                 ),
               if (titleLeaf != null)
                 Positioned(
-                  right: -28.r, // قرّب من الصفر = الورقة تقرب من الكلمة
-                  top: -6.r,
+                  right: -50.r, // كانت -28.r
+                  top: -10.r, // كانت -6.r
                   child: titleLeaf!,
                 ),
             ],
