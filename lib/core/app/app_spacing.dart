@@ -58,15 +58,15 @@ abstract final class AppSpacing {
 
   // صندوق الشعار في Figma مقاسه 176 وفيه مساحة فارغة حوالين التفاحة.
   // ده مش عرض الشعار اللي بيبان، فمتستخدموش كعرض في الشاشة.
-  static double get logoImageBoxWidth => 176.w;
-  static double get logoImageBoxHeight => 176.h;
+  static double get logoImageBoxWidth => 176.r;
+  static double get logoImageBoxHeight => 176.r;
 
   /// عرض الشعار اللي بيبان فعليًا، كما اتظبط في المشروع.
   static double get visibleLogoWidth => 112.w;
 
   // الشعار الصغير في ركن شاشة إضافة صورة.
-  static double get cornerLogoWidth => 100.w;
-  static double get cornerLogoHeight => 100.h;
+  static double get cornerLogoWidth => 100.r;
+  static double get cornerLogoHeight => 100.r;
   static double get cornerLogoLeftInset => 8.w;
 
   // العرض اللي السلة بتظهر بيه فعليًا في شاشة البدء
@@ -97,16 +97,16 @@ abstract final class AppSpacing {
 
   // مقاسات الأيقونات، عرض وارتفاع لوحدهم عشان كل واحد
   // يتصغّر بنسبة اتجاهه.
-  static double get topBarIconWidth => 30.w;
-  static double get topBarIconHeight => 30.h;
+  static double get topBarIconWidth => 30.r;
+  static double get topBarIconHeight => 30.r;
   static double get placeholderIconWidth => 50.w;
   static double get placeholderIconHeight => 55.h;
-  static double get sourceLeadingIconWidth => 24.w;
-  static double get sourceLeadingIconHeight => 24.h;
-  static double get sourceIconWidth => 42.w;
-  static double get sourceIconHeight => 42.h;
-  static double get resultIconWidth => 24.w;
-  static double get resultIconHeight => 24.h;
+  static double get sourceLeadingIconWidth => 24.r;
+  static double get sourceLeadingIconHeight => 24.r;
+  static double get sourceIconWidth => 42.r;
+  static double get sourceIconHeight => 42.r;
+  static double get resultIconWidth => 24.r;
+  static double get resultIconHeight => 24.r;
 
   /// أيقونة حذف الصورة في قائمة اختيار المصدر.
   static double get deleteIconSize => 42.r;
@@ -136,8 +136,8 @@ abstract final class AppSpacing {
   static double get sourceCardVerticalPadding => 12.h;
   static double get sourceTextGap => 2.h;
   static double get sourceTrailingGap => 8.w;
-  static double get sourceArrowWidth => 30.w;
-  static double get sourceArrowHeight => 30.h;
+  static double get sourceArrowWidth => 30.r;
+  static double get sourceArrowHeight => 30.r;
 
   // شاشة البداية. المواضع دي إحداثيات Figma نفسها على
   // شاشة التصميم 393 × 852، وأي تظبيط لمكان أو مقاس
@@ -174,20 +174,20 @@ abstract final class AppSpacing {
   static double get getStartedBasketTopPadding => 12.h;
   static double get getStartedButtonBottomPadding => 42.h;
   static double get buttonIconGap => 18.w;
-  static double get buttonArrowWidth => 22.w;
-  static double get buttonArrowHeight => 22.h;
+  static double get buttonArrowWidth => 22.r;
+  static double get buttonArrowHeight => 22.r;
 
   // شاشة إضافة صورة.
   static double get headerBoxGap => 28.h;
   static double get identifyButtonTopGap => 10.h;
   static double get identifyButtonIconGap => 10.w;
-  static double get identifyArrowWidth => 18.w;
-  static double get identifyArrowHeight => 18.h;
+  static double get identifyArrowWidth => 18.r;
+  static double get identifyArrowHeight => 18.r;
   static double get illustrationTopGapWithImage => 8.h;
 
   // صندوق اختيار الصورة من جوه.
-  static double get loadingIndicatorWidth => 28.w;
-  static double get loadingIndicatorHeight => 28.h;
+  static double get loadingIndicatorWidth => 28.r;
+  static double get loadingIndicatorHeight => 28.r;
   static double get loadingStrokeWidth => 2.6.r;
   static double get pickerEmptyVerticalPadding => 12.h;
   static double get placeholderButtonGap => 20.h;
