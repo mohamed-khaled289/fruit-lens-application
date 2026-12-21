@@ -42,73 +42,70 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return MediaQuery(
-      data: MediaQuery.of(context).copyWith(textScaler: TextScaler.noScaling),
-      child: Scaffold(
-        backgroundColor: AppColors.white,
-        body: SafeArea(
-          bottom: false,
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final width = math.min(constraints.maxWidth, AppSpacing.maxContentWidth);
-              final height = constraints.maxHeight;
+    return Scaffold(
+      backgroundColor: AppColors.white,
+      body: SafeArea(
+        bottom: false,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final width = math.min(constraints.maxWidth, AppSpacing.maxContentWidth);
+            final height = constraints.maxHeight;
 
-              return Center(
-                child: SizedBox(
-                  width: width,
-                  child: Column(
-                    children: [
-                      SizedBox(height: AppSpacing.splashTopGap.h),
-                      BrandHeader(content: _content, width: width),
-                      SizedBox(height: AppSpacing.splashLoadingGap.h),
-                      ShaderMask(
-                        blendMode: BlendMode.srcIn,
-                        shaderCallback: (bounds) => const LinearGradient(
-                          colors: [
-                            AppColors.darkGreen,
-                            AppColors.darkGreen,
-                            AppColors.splashFade,
-                            AppColors.splashFade,
-                          ],
-                          stops: [0.0, 0.4, 0.6, 1.0],
-                        ).createShader(bounds),
-                        child: Text(
-                          'Loading...',
+            return Center(
+              child: SizedBox(
+                width: width,
+                child: Column(
+                  children: [
+                    SizedBox(height: AppSpacing.splashTopGap.h),
+                    BrandHeader(content: _content, width: width),
+                    SizedBox(height: AppSpacing.splashLoadingGap.h),
+                    ShaderMask(
+                      blendMode: BlendMode.srcIn,
+                      shaderCallback: (bounds) => const LinearGradient(
+                        colors: [
+                          AppColors.darkGreen,
+                          AppColors.darkGreen,
+                          AppColors.splashFade,
+                          AppColors.splashFade,
+                        ],
+                        stops: [0.0, 0.4, 0.6, 1.0],
+                      ).createShader(bounds),
+                      child: Text(
+                        'Loading...',
 style: AppTextStyles.loading(),
-                        ),
                       ),
-                      const Spacer(),
-                      // Trim extra white margin in the 1024x1024 image without cropping fruits.
-                      ConstrainedBox(
-                        constraints: BoxConstraints(maxHeight: height * 0.30),
-                        child: FittedBox(
-                          fit: BoxFit.contain,
-                          alignment: Alignment.bottomCenter,
-                          child: ClipRect(
-                            child: Align(
-                              alignment: const Alignment(0, 0.05),
-                              heightFactor: 0.56,
-                              child: SizedBox(
-                                width: width,
-                                height: width,
-                                child: Padding(
-                                  padding: const EdgeInsets.only(bottom: 90),
-                                  child: Image.asset(
-                                    _content.imageAsset,
-                                    fit: BoxFit.contain,
-                                  ),
+                    ),
+                    const Spacer(),
+                    // Trim extra white margin in the 1024x1024 image without cropping fruits.
+                    ConstrainedBox(
+                      constraints: BoxConstraints(maxHeight: height * 0.30),
+                      child: FittedBox(
+                        fit: BoxFit.contain,
+                        alignment: Alignment.bottomCenter,
+                        child: ClipRect(
+                          child: Align(
+                            alignment: const Alignment(0, 0.05),
+                            heightFactor: 0.56,
+                            child: SizedBox(
+                              width: width,
+                              height: width,
+                              child: Padding(
+                                padding: const EdgeInsets.only(bottom: 90),
+                                child: Image.asset(
+                                  _content.imageAsset,
+                                  fit: BoxFit.contain,
                                 ),
                               ),
                             ),
                           ),
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-              );
-            },
-          ),
+              ),
+            );
+          },
         ),
       ),
     );
