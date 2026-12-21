@@ -3,63 +3,93 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/core/app/app_colors.dart';
 import 'package:flutter_application_1/core/app/app_fonts.dart';
+import 'package:flutter_application_1/models/brand_screen_content.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
-/// Displays the "Smart Fruit Recognition" title and a subtitle below it.
-class ScreenHeader extends StatelessWidget {
-  const ScreenHeader({
+class BrandHeader extends StatelessWidget {
+  const BrandHeader({
+    required this.content,
+    required this.width,
+    this.titleFontSize = 52,
+    this.subtitleFontSize = 16,
+    this.titleLineHeight = 1,
+    this.subtitleWidth,
     super.key,
-    required this.subtitle,
-    required this.maxWidth,
-    this.subtitleWidth = 26,
   });
 
-  final String subtitle;
-  final double maxWidth;
-  final double subtitleWidth;
+  final BrandScreenmodel content;
+  final double width;
+  final double titleFontSize;
+  final double subtitleFontSize;
+  final double titleLineHeight;
+  final double? subtitleWidth;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text.rich(
-          TextSpan(
-            style: TextStyle(
-              fontFamily: AppFonts.primary,
-              fontSize: 42.sp,
-              fontWeight: FontWeight.w900,
-              height: 1.14,
-              color: AppColors.darkGreen,
-            ),
-            children: const [
-              TextSpan(text: 'Smart '),
+    final titleStyle = TextStyle(
+      fontFamily: AppFonts.primary,
+      fontSize: titleFontSize.sp,
+      fontWeight: FontWeight.w800,
+      height: titleLineHeight,
+      color: AppColors.darkGreen,
+    );
+    final accent = content.accentWord;
+    var accentStart = -1;
+    if (accent != null && accent.isNotEmpty) {
+      accentStart = content.title.indexOf(accent);
+    }
+
+    var targetSubtitleWidth = width;
+    if (subtitleWidth != null) {
+      targetSubtitleWidth = math.min(subtitleWidth!, width);
+    }
+
+    return SizedBox(
+      width: width,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SvgPicture.asset(
+            content.logoAsset,
+            width: math.min(width, 176.w),
+          ),
+          SizedBox(height: 12.h),
+          if (accent == null || accentStart < 0)
+            Text(content.title, style: titleStyle, textAlign: TextAlign.center)
+          else
+            Text.rich(
               TextSpan(
-                text: 'Fruit\n',
-                style: TextStyle(color: AppColors.brightGreen),
+                style: titleStyle,
+                children: [
+                  TextSpan(text: content.title.substring(0, accentStart)),
+                  TextSpan(
+                    text: accent,
+                    style: const TextStyle(color: AppColors.brightGreen),
+                  ),
+                  TextSpan(
+                    text: content.title.substring(accentStart + accent.length),
+                  ),
+                ],
               ),
-              TextSpan(text: 'Recognition'),
-            ],
-          ),
-          textAlign: TextAlign.center,
-        ),
-        SizedBox(height: 10.h),
-        SizedBox(
-          width: math.min(subtitleWidth.w, maxWidth - 16.w),
-          child: Text(
-            subtitle,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontWeight: FontWeight(400),
-              fontFamily: AppFonts.primary,
-              fontSize: 18.sp,
-              height: 1.3,
-              color: Colors.black,
-              // color: AppColors.subtitleDark,
+              textAlign: TextAlign.center,
+            ),
+          SizedBox(height: 8.h),
+          SizedBox(
+            width: targetSubtitleWidth,
+            child: Text(
+              content.subtitle,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontFamily: AppFonts.primary,
+                fontSize: subtitleFontSize.sp,
+                height: 1.35,
+                color: Colors.black,
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
