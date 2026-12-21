@@ -38,35 +38,53 @@ class GetStartedScreen extends StatelessWidget {
                   subtitleWidth: AppSpacing.getStartedSubtitleWidth,
                 ),
                 SizedBox(height: AppSpacing.getStartedBasketTopGap),
+                // السلة كبيرة زي التصميم ونسبتها ثابتة،
+                // وتصغّر كلها بنفس النسبة بس لو المساحة
+                // اللي فاضلة أقصر، وتفضل قاعدة تحت.
                 Expanded(
-                  child: OverflowBox(
-                    alignment: Alignment.bottomCenter,
-                    minWidth: 0,
-                    minHeight: 0,
-                    maxWidth: AppSpacing.welcomeBasketDisplayWidth,
-                    maxHeight: AppSpacing.welcomeBasketDisplayHeight,
-                    child: SizedBox(
-                      width: AppSpacing.welcomeBasketDisplayWidth,
-                      height: AppSpacing.welcomeBasketDisplayHeight,
-                      child: Stack(
-                        fit: StackFit.expand,
-                        children: [
-                          Image.asset(
-                            AppAssets.welcomeFruitBasket,
-                            fit: BoxFit.contain,
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      final basketWidth = math.min(
+                        AppSpacing.welcomeBasketDisplayWidth,
+                        math.min(
+                          constraints.maxWidth,
+                          constraints.maxHeight /
+                              AppSpacing.welcomeBasketAspectRatio,
+                        ),
+                      );
+                      final basketHeight =
+                          basketWidth * AppSpacing.welcomeBasketAspectRatio;
+                      return Align(
+                        alignment: Alignment.bottomCenter,
+                        child: SizedBox(
+                          width: basketWidth,
+                          height: basketHeight,
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              Image.asset(
+                                AppAssets.welcomeFruitBasket,
+                                fit: BoxFit.contain,
+                              ),
+                              Positioned(
+                                left: 0,
+                                right: 0,
+                                bottom: 0,
+                                height:
+                                    AppSpacing.welcomeBasketCoverHeight *
+                                    basketWidth /
+                                    AppSpacing.welcomeBasketDisplayWidth,
+                                child: ColoredBox(
+                                  color: AppColors.white.withValues(
+                                    alpha: 0.95,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
-                          Positioned(
-                            left: 0,
-                            right: 0,
-                            bottom: 0,
-                            height: AppSpacing.welcomeBasketCoverHeight,
-                            child: ColoredBox(
-                              color: AppColors.white.withValues(alpha: 0.95),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                        ),
+                      );
+                    },
                   ),
                 ),
                 Padding(

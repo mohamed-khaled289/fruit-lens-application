@@ -64,13 +64,17 @@ class _SplashScreenState extends State<SplashScreen> {
               child: Stack(
                 clipBehavior: Clip.hardEdge,
                 children: [
+                  // الصورة متثبتة من تحت، فتفضل لازقة في آخر
+                  // الشاشة ومتقصّة من تحت على أي طول شاشة.
                   Positioned(
-                    top: AppSpacing.splashImageTop,
+                    bottom: -AppSpacing.splashImageBottomOverflow,
                     left: AppSpacing.splashImageLeft,
                     width: AppSpacing.splashImageWidth,
                     height: AppSpacing.splashImageHeight,
                     child: Padding(
-                      padding: const EdgeInsets.only(bottom: 80),
+                      padding: EdgeInsets.only(
+                        bottom: AppSpacing.splashImageBottomPadding,
+                      ),
                       child: Image.asset(
                         _content.imageAsset,
                         fit: BoxFit.fitWidth,
@@ -94,8 +98,14 @@ class _SplashScreenState extends State<SplashScreen> {
                       ),
                     ],
                   ),
+                  // آخر كلمة Loading عند أول الصورة بالظبط
+                  // على أي شاشة، زي التصميم.
                   Positioned(
-                    top: AppSpacing.splashLoadingTop,
+                    top:
+                        constraints.maxHeight -
+                        AppSpacing.splashImageHeight +
+                        AppSpacing.splashImageBottomOverflow -
+                        AppSpacing.splashLoadingHeight,
                     left: AppSpacing.splashLoadingLeft,
                     width: AppSpacing.splashLoadingWidth,
                     height: AppSpacing.splashLoadingHeight,
