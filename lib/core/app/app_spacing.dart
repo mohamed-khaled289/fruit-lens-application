@@ -176,11 +176,25 @@ abstract final class AppSpacing {
   static double get splashImageLeft => 2.w;
 
   // كلمة Loading... قاعدة فوق الصورة على طول:
-  // آخرها عند 513 وهو أول الصورة بالظبط.
+  // آخرها عند 513 وهو أول الصورة بالظبط على مقاس
+  // التصميم، بس على الشاشات القصيرة ما تنفعش تطلع
+  // فوق لحد ما تدخل على العنوان، فليها حد أدنى
+  // لموضعها تحت العنوان الفرعي بمسافة آمنة.
   static double get splashLoadingWidth => 97.w;
   static double get splashLoadingHeight => 25.h;
   static double get splashLoadingTop => 488.h;
   static double get splashLoadingLeft => 150.w;
+  static double get splashTitleHeight => 52.h;
+  static double get splashSubtitleHeight => 21.6.h;
+  static double get splashLoadingSafeGapBelowSubtitle => 24.h;
+  static double get splashLoadingMinTop =>
+      splashTopGap +
+      logoImageBoxHeight +
+      brandLogoTitleGap +
+      splashTitleHeight +
+      brandTitleSubtitleGap +
+      splashSubtitleHeight +
+      splashLoadingSafeGapBelowSubtitle;
 
   // ورقة الشجر جنب FruitLens (Vector 29)
   static double get splashLeafTop => 280.h;
