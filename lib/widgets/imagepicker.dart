@@ -5,9 +5,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_application_1/core/core.dart';
 
 import 'package:flutter_application_1/models/source_card_model.dart';
-import 'package:flutter_application_1/widgets/image_source_sheet.dart';
+import 'package:flutter_application_1/screens/image_source_screen.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
 
 /// A box that lets the user pick a fruit image from Gallery or Camera,
@@ -133,75 +132,15 @@ class _FruitImagePickerBoxState extends State<FruitImagePickerBox> {
   }
 
   void _showSourceSheet() {
-    final options = <SourceCardModel>[];
-
-    if (widget.galleryCardModel != null) {
-      options.add(widget.galleryCardModel!);
-    } else {
-      options.add(
-        SourceCardModel(
-          leading: Image.asset(
-            AppIcons.imagePlaceholder,
-            width: AppSpacing.sourceLeadingIconWidth,
-            height: AppSpacing.sourceLeadingIconHeight,
-            fit: BoxFit.contain,
-          ),
-          title: 'Choose from Gallery',
-          subtitle: 'Select an image from your gallery',
-          onTap: () {
-            Navigator.pop(context);
-            _pickImage(ImageSource.gallery);
-          },
-        ),
-      );
-    }
-
-    if (widget.cameraCardModel != null) {
-      options.add(widget.cameraCardModel!);
-    } else {
-      options.add(
-        SourceCardModel(
-          leading: SvgPicture.asset(
-            AppIcons.camera,
-            width: AppSpacing.sourceLeadingIconWidth,
-            height: AppSpacing.sourceLeadingIconHeight,
-            fit: BoxFit.contain,
-          ),
-          title: 'Take a Photo',
-          subtitle: 'Use your camera to take a photo',
-          onTap: () {
-            Navigator.pop(context);
-            _pickImage(ImageSource.camera);
-          },
-        ),
-      );
-    }
-
-    if (_selectedImage != null) {
-      if (widget.removeCardModel != null) {
-        options.add(widget.removeCardModel!);
-      } else {
-        options.add(
-          SourceCardModel(
-            leading: Icon(
-              size: AppSpacing.deleteIconSize,
-              AppIcons.delete,
-              color: AppColors.error,
-            ),
-            title: 'Remove Image',
-            subtitle: 'Clear the selected photo',
-            borderColor: AppColors.errorBorder,
-            textColor: AppColors.error,
-            onTap: () {
-              Navigator.pop(context);
-              _removeImage();
-            },
-          ),
-        );
-      }
-    }
-
-    ImageSourceSheet.show(context, options: options);
+    ImageSourceScreen.show(
+      context,
+      onChooseGallery: () => _pickImage(ImageSource.gallery),
+      onTakePhoto: () => _pickImage(ImageSource.camera),
+      onRemoveImage: _selectedImage != null ? _removeImage : null,
+      galleryCardModel: widget.galleryCardModel,
+      cameraCardModel: widget.cameraCardModel,
+      removeCardModel: widget.removeCardModel,
+    );
   }
 
   @override
