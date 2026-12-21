@@ -56,7 +56,30 @@ class _SplashScreenState extends State<SplashScreen> {
           // التصميم (393 × 852): الصورة صندوقها بيعدّي آخر
           // الشاشة من تحت وبيتقص، زي ما هو في Figma بالظبط،
           // وكلمة Loading قاعدة فوق الصورة على طول.
-          // أي تظبيط بعد كده يتعمل من ملف المسافات بس.
+          // على الشاشات القصيرة موضع Loading ما يقلش عن
+          // حد آمن تحت العنوان الفرعي، والصورة تصغّر بنفس
+          // نسبتها على قد المساحة اللي تحتها بدل ما تزحف
+          // فوقها. أي تظبيط بعد كده من ملف المسافات بس.
+          final loadingTop = math.max(
+            constraints.maxHeight -
+                AppSpacing.splashImageHeight +
+                AppSpacing.splashImageBottomOverflow -
+                AppSpacing.splashLoadingHeight,
+            AppSpacing.splashLoadingMinTop,
+          );
+          final imageScale = math.min(
+            1.0,
+            math.max(
+              0.0,
+              (constraints.maxHeight -
+                      loadingTop -
+                      AppSpacing.splashLoadingHeight) /
+                  (AppSpacing.splashImageHeight -
+                      AppSpacing.splashImageBottomOverflow),
+            ),
+          );
+          final imageWidth = AppSpacing.splashImageWidth * imageScale;
+          final imageHeight = AppSpacing.splashImageHeight * imageScale;
           return Center(
             child: SizedBox(
               width: width,
@@ -67,13 +90,17 @@ class _SplashScreenState extends State<SplashScreen> {
                   // الصورة متثبتة من تحت، فتفضل لازقة في آخر
                   // الشاشة ومتقصّة من تحت على أي طول شاشة.
                   Positioned(
-                    bottom: -AppSpacing.splashImageBottomOverflow,
-                    left: AppSpacing.splashImageLeft,
-                    width: AppSpacing.splashImageWidth,
-                    height: AppSpacing.splashImageHeight,
+                    bottom:
+                        -AppSpacing.splashImageBottomOverflow * imageScale,
+                    left:
+                        (width - imageWidth) / 2 +
+                        AppSpacing.splashImageLeft * imageScale,
+                    width: imageWidth,
+                    height: imageHeight,
                     child: Padding(
                       padding: EdgeInsets.only(
-                        bottom: AppSpacing.splashImageBottomPadding,
+                        bottom:
+                            AppSpacing.splashImageBottomPadding * imageScale,
                       ),
                       child: Image.asset(
                         _content.imageAsset,
@@ -99,13 +126,11 @@ class _SplashScreenState extends State<SplashScreen> {
                     ],
                   ),
                   // آخر كلمة Loading عند أول الصورة بالظبط
-                  // على أي شاشة، زي التصميم.
+                  // على مقاس التصميم، وعلى الشاشات القصيرة
+                  // تفضل تحت العنوان الفرعي بمسافة آمنة
+                  // والصورة تصغّر تحتها.
                   Positioned(
-                    top:
-                        constraints.maxHeight -
-                        AppSpacing.splashImageHeight +
-                        AppSpacing.splashImageBottomOverflow -
-                        AppSpacing.splashLoadingHeight,
+                    top: loadingTop,
                     left: AppSpacing.splashLoadingLeft,
                     width: AppSpacing.splashLoadingWidth,
                     height: AppSpacing.splashLoadingHeight,
