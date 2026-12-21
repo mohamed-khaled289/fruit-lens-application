@@ -49,6 +49,8 @@ abstract final class AppSpacing {
   static double get dashedBoxWidth => 310.w;
   static double get dashedBoxHeight => 189.h;
   static double get dashedBorderWidth => 1.5.r;
+  static double get dashedBorderDashLength => 6.w;
+  static double get dashedBorderGapLength => 4.w;
 
   /// المسافة اللي بتتشال من عرض الشاشة عشان الصندوق
   /// ما يلزقش في الحواف على الشاشات الضيقة.
